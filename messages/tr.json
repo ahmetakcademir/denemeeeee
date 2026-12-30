@@ -1,6 +1,6 @@
 {
   "Navbar": {
-    "collections": "Koleksiyonlar",
+    "collections": "Koleksiyon",
     "quiz": "Koku Sentezleyici",
     "story": "Marka Hikayesi",
     "region": "Dil",
@@ -16,15 +16,15 @@
   },
   "Products": {
     "collections": "Koleksiyonlar",
-    "perfumeTitle": "NARD Spikenard Perfume",
-    "perfumeDesc": "Spikenard esintisi, toprak tonları ve sıcak kehribar çevresinde şekillenen NARD koku tasarımı.",
-    "poloTitle": "NARD Heavyweight Polo",
-    "poloDesc": "Adaçayı yeşili tonlarında, dokusu ve yalın kesimiyle öne çıkan NARD polo tasarımı.",
+    "perfumeTitle": "Spikenard Parfüm",
+    "perfumeDesc": "Bergamot ve adaçayıyla açılır. Kuru gülün ardından tende sandal ağacı ve sıcak kehribar kalır.",
+    "poloTitle": "Heavyweight Polo",
+    "poloDesc": "Adaçayı yeşili, keten ve organik pamuk. Tok örgüye yakada ve kol uçlarında ince bir doku eşlik eder.",
     "notesTitle": "Moleküler Koku Notaları",
     "notesTop": "Üst Nota: Himalayalar Rüzgarı, Adaçayı, Bergamot",
     "notesHeart": "Kalp Nota: Saf Spikenard Yağı, Kuru Gül, Mermer Tozu",
     "notesBase": "Alt Nota: Sıcak Kehribar, Sandal Ağacı, Kadifemsi Misk",
-    "featuresTitle": "Kumaş Özellikleri",
+    "featuresTitle": "Kumaş detayları",
     "featuresGsm": "Ağırlık: 280 GSM Heavyweight",
     "featuresKnit": "Örgü: Teknik Keten & Organik Pamuk",
     "featuresColor": "Renk: Sage Green / Antrasit"
@@ -57,8 +57,8 @@
     "q3a3": "Yumuşak keten ve altın sarısı detaylar",
     "resultTitle": "Sentez Sonucu",
     "resultDesc": "Ruh halin, seçtiğin koku bileşenleri ve ten dokuna göre sentezlenen asil imzan:",
-    "matchPack": "NARD Sovereign Pack",
-    "packDesc": "NARD parfüm ve polo tasarımlarını bir araya getiren koleksiyon."
+    "matchPack": "Sovereign Seti",
+    "packDesc": "Spikenard Parfüm ve Heavyweight Polo, tek kutuda. Kehribarın sıcak tonlarına adaçayı yeşili eşlik eder."
   },
   "Studio": {
     "skip": "İçeriğe geç",
@@ -66,7 +66,7 @@
     "scentTexture": "Koku & doku",
     "headlineOne": "Kokunun izi.",
     "headlineTwo": "Dokunun hissi.",
-    "heroDescription": "Spikenard’ın derinliği, adaçayının rengi. Koku ile dokuyu aynı imzada buluşturan NARD koleksiyonu.",
+    "heroDescription": "Kehribarın sıcaklığı, adaçayı yeşilinin dinginliği.",
     "explore": "Koleksiyonu keşfet",
     "findSignature": "İmzanı bul",
     "perfumeCaption": "Kehribar · odunsu · topraksı",
@@ -85,8 +85,8 @@
     "moreCollection": "Koleksiyondan diğer tasarımlar",
     "details": "Tasarım detayları",
     "guideEyebrow": "Kısa bir keşif",
-    "guideTitle": "Sana yakın olanı keşfet.",
-    "guideDescription": "Üç küçük seçimle koleksiyonda sana yakın bir başlangıç bul.",
+    "guideTitle": "Üç seçimle imzanı bul.",
+    "guideDescription": "Kokulardan kumaşlara, seni en çok etkileyen ayrıntıları seç. Sana en yakın NARD tasarımını önerelim.",
     "guideNote": "Bu rehber, tercihlerine göre koleksiyondan bir tasarım önerir.",
     "step": "Adım {current} / {total}",
     "yourSelection": "Senin için bir başlangıç",
@@ -109,8 +109,9 @@
     "contact": "İletişim",
     "contactTitle": "Bir tasarım aklında mı kaldı?",
     "contactAction": "Bizimle iletişime geç",
-    "contactDescription": "Koleksiyon ve tasarımlar hakkında bilgi almak için bize yaz. E-posta uygulaman açılacak.",
-    "backTop": "Başa dön"
+    "contactDescription": "Koku notaları, dokuma ve koleksiyon hakkında bize yazabilirsin.",
+    "backTop": "Başa dön",
+    "backPhoto": "Fotoğrafa dön"
   },
   "Narrative": {
     "stage1": "Koku",
@@ -124,5 +125,16 @@
     "chapter3a": "Size ait.",
     "chapter3b": "Sizinle kalan.",
     "body3": "Koku, doku ve birlikte kurdukları denge. NARD koleksiyonunda kendi ifadenize yer açın."
+  },
+  "Atelier": {
+    "collection": "Koleksiyon",
+    "sound": "Ambiyans",
+    "unavailable": "Ses kullanılamıyor",
+    "zoom": "{name} fotoğrafını büyüt",
+    "close": "Kapat",
+    "ask": "Bilgi al",
+    "askAbout": "{name} hakkında bilgi al",
+    "title": "NARD — Parfüm ve Doku",
+    "description": "Spikenard parfümün koku notalarını, Heavyweight Polo’nun dokusunu ve Sovereign setini keşfet."
   }
 }

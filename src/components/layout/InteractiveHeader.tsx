@@ -1,18 +1,158 @@
 "use client";
 
 import { useLocale, useTranslations } from "next-intl";
-import { useRouter } from "next/navigation";
+import { useEffect, useRef, useState } from "react";
+import { Monogram, Wordmark } from "../brand/Marks";
+import CustomSoundToggle from "../ui/CustomSoundToggle";
+import styles from "./Header.module.css";
+
+const languages = { tr: "Türkçe", en: "English", de: "Deutsch", fr: "Français" };
+const sections = ["collection", "guide", "contact"] as const;
+type Panel = "languages" | "navigation";
+
+function Globe() {
+  return <svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.25">
+    <circle cx="12" cy="12" r="9.5" />
+    <ellipse cx="12" cy="12" rx="4.2" ry="9.5" />
+    <path d="M2.5 12h19M4.6 6.1Q12 9.8 19.4 6.1M4.6 17.9Q12 14.2 19.4 17.9" />
+  </svg>;
+}
 
 export default function InteractiveHeader() {
   const locale = useLocale();
-  const router = useRouter();
   const t = useTranslations("Studio");
   const n = useTranslations("Navbar");
-  return <header className="site-header"><div className="header-inner section-shell">
-    <a href={`/${locale}/`} className="brand-link" aria-label="NARD">
-      <svg viewBox="0 0 100 100" fill="none" aria-hidden="true"><circle cx="50" cy="50" r="46" stroke="currentColor" strokeWidth="1.8" /><circle cx="50" cy="50" r="42" stroke="currentColor" strokeOpacity=".3" /><path d="M35 28V72M35 28L51 72M51 28V72M51 28H64C70 28 70 45 64 45H51M58 45 67 72" stroke="currentColor" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round" /></svg><span>NARD</span>
-    </a>
-    <nav className="header-nav" aria-label={t("navigation")}><a href="#collection">{n("collections")}</a><a href="#guide">{t("findSignature")}</a><a href="#contact">{t("contact")}</a></nav>
-    <div className="language-control"><svg aria-hidden="true" viewBox="0 0 24 24" width="17" height="17" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" strokeWidth="1.4" /><path d="M3 12h18M12 3c5 5 5 13 0 18-5-5-5-13 0-18Z" stroke="currentColor" strokeWidth="1.4" /></svg><label htmlFor="site-language">{n("region")}</label><select id="site-language" value={locale} onChange={(event) => router.push(`/${event.target.value}/${window.location.hash}`)}><option value="tr">Türkçe</option><option value="en">English</option><option value="de">Deutsch</option><option value="fr">Français</option></select></div>
-  </div></header>;
+  const [open, setOpen] = useState<Panel | null>(null);
+  const [hash, setHash] = useState("");
+  const [active, setActive] = useState("");
+  const [scrolled, setScrolled] = useState(false);
+  const language = useRef<HTMLDivElement>(null);
+  const mobile = useRef<HTMLDivElement>(null);
+  const labels = { collection: n("collections"), guide: t("findSignature"), contact: t("contact") };
+
+  useEffect(() => {
+    const anchors = sections.map(id => document.getElementById(id));
+    let frame = 0;
+    function sync() {
+      frame = 0;
+      const atEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 3;
+      let current = "";
+      for (const section of anchors) {
+        if (section && section.getBoundingClientRect().top <= window.innerHeight * .38) current = section.id;
+      }
+      const guideVisible = window.location.hash === "#guide" &&
+        (anchors[1]?.getBoundingClientRect().top ?? -1) >= (document.querySelector("header")?.offsetHeight ?? 0) - 1;
+      setActive(atEnd ? (guideVisible ? "guide" : "contact") : current);
+      setScrolled(window.scrollY > 8);
+    }
+    function schedule() {
+      if (!frame) frame = requestAnimationFrame(sync);
+    }
+    function resize() {
+      schedule();
+      if (window.innerWidth > 800) setOpen(old => old === "navigation" ? null : old);
+    }
+    schedule();
+    window.addEventListener("scroll", schedule, {passive:true});
+    window.addEventListener("hashchange", schedule);
+    window.addEventListener("resize", resize);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("hashchange", schedule);
+      window.removeEventListener("resize", resize);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!open) return;
+    const panel = open === "navigation" ? mobile.current : language.current;
+    const dismiss = (event: Event) => {
+      if (!panel?.contains(event.target as Node)) setOpen(null);
+    };
+    const escape = (event: KeyboardEvent) => {
+      if (event.key !== "Escape") return;
+      setOpen(null);
+      panel?.querySelector("button")?.focus();
+    };
+    document.addEventListener("pointerdown", dismiss);
+    document.addEventListener("focusin", dismiss);
+    document.addEventListener("keydown", escape);
+    return () => {
+      document.removeEventListener("pointerdown", dismiss);
+      document.removeEventListener("focusin", dismiss);
+      document.removeEventListener("keydown", escape);
+    };
+  }, [open]);
+
+  function toggle(panel: Panel) {
+    if (panel === "languages") {
+      const fragment = window.location.hash;
+      const top = document.querySelector("header")?.offsetHeight ?? 0;
+      const heading = document.getElementById("scent-story")?.getBoundingClientRect();
+      const cards = Array.from(document.querySelectorAll<HTMLElement>("#collection article[id]"));
+      const atReadingLine = (el: HTMLElement) => {
+        const {bottom, top: start} = el.getBoundingClientRect();
+        const point = top + (window.innerHeight - top) * .35;
+        return start <= point && bottom > point;
+      };
+      const current = cards.find(el => "#" + el.id === fragment && atReadingLine(el));
+      const product = current ?? cards.find(atReadingLine);
+      const showProduct = product && (current || !heading || heading.bottom <= top);
+      setHash(showProduct ? "#" + product.id : active ? "#" + active : "");
+    }
+    setOpen(open === panel ? null : panel);
+  }
+
+  const links = sections.map(id => (
+    <a key={id} href={"#" + id} aria-current={active === id ? "location" : undefined}
+      onClick={() => setOpen(null)}>{labels[id]}</a>
+  ));
+
+  return <header className={styles.bar} data-scrolled={scrolled}>
+    <div className={styles.inner}>
+      <a className={styles.brand} href="#main" aria-label="NARD" onClick={() => setOpen(null)}>
+        <Monogram /><Wordmark />
+      </a>
+      <nav className={styles.primary} aria-label={t("navigation")}>{links}</nav>
+      <div className={styles.utilities}>
+        <CustomSoundToggle />
+        <div className={styles.language} ref={language}>
+          <button type="button" className={styles.trigger} aria-expanded={open === "languages"}
+            aria-controls="languages" aria-label={n("region") + " · " + locale.toUpperCase()}
+            onClick={() => toggle("languages")}>
+            <Globe />
+            {locale.toUpperCase()}
+            <svg aria-hidden="true" width="11" height="7" viewBox="0 0 11 7" fill="none">
+              <path d="M1 1l4.5 4.5L10 1" stroke="currentColor" strokeWidth="1.3"/>
+            </svg>
+          </button>
+          <nav id="languages" className={styles.sheet} hidden={open !== "languages"} aria-label={n("region")}>
+            {Object.entries(languages).map(([code, name]) => (
+              <a key={code} href={"/" + code + "/" + hash} lang={code} hrefLang={code}
+                aria-current={locale === code ? "page" : undefined} onClick={() => setOpen(null)}>
+                <span aria-hidden="true">{code.toUpperCase()}</span>
+                {name}
+                {code === locale && <svg width="17" height="15" viewBox="0 0 17 15" aria-hidden="true">
+                  <path d="M1.5 7.5L6.1 12 15.5 2.5" fill="none" stroke="currentColor" strokeWidth="1.35"/>
+                </svg>}
+              </a>
+            ))}
+          </nav>
+        </div>
+        <div className={styles.mobile} ref={mobile}>
+          <button type="button" className={styles.menuToggle}
+            aria-label={t("navigation")} aria-expanded={open === "navigation"}
+            aria-controls="mobile-navigation" onClick={() => toggle("navigation")}>
+            <svg aria-hidden="true" width="26" height="24" viewBox="0 0 26 24" fill="none" strokeWidth="1.4" stroke="currentColor">
+              <path d="M1 8h24"/><path d="M1 16h24"/>
+            </svg>
+          </button>
+          <nav className={styles.menu} aria-label={t("navigation")} id="mobile-navigation" hidden={open !== "navigation"}>
+            {links}
+          </nav>
+        </div>
+      </div>
+    </div>
+  </header>;
 }

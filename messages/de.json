@@ -1,6 +1,6 @@
 {
   "Navbar": {
-    "collections": "Kollektionen",
+    "collections": "Kollektion",
     "quiz": "Duftsynthesizer",
     "story": "Markenstory",
     "region": "Sprache",
@@ -16,10 +16,10 @@
   },
   "Products": {
     "collections": "Kollektionen",
-    "perfumeTitle": "NARD Spikenard Parfüm",
-    "perfumeDesc": "Ein NARD Duftkonzept mit Spiknard, erdigen Noten und warmem Amber.",
-    "poloTitle": "NARD Heavyweight Polo",
-    "poloDesc": "Ein NARD Polo-Design in Salbeigrün mit klaren Linien und spürbarer Textur.",
+    "perfumeTitle": "Spikenard Parfüm",
+    "perfumeDesc": "Bergamotte, Salbei und trockene Rose. Sandelholz und warmer Bernstein bleiben auf der Haut.",
+    "poloTitle": "Heavyweight Polo",
+    "poloDesc": "Salbeigrünes Leinen und Bio-Baumwolle. Dichter Strick und feine Bündchen an Kragen und Ärmeln.",
     "notesTitle": "Molekulare Duftnoten",
     "notesTop": "Kopfnoten: Himalaja-Brise, Muskatellersalbei, Bergamotte",
     "notesHeart": "Herznoten: Reines Spiknardöl, Trockene Rose, Marmorstaub",
@@ -57,8 +57,8 @@
     "q3a3": "Geschmeidige Strickstrukturen mit feinen Goldnähten",
     "resultTitle": "Synthese-Ergebnis",
     "resultDesc": "Synthetisiert basierend auf Ihrer emotionalen Verfassung, Ihren Duftmolekülen und Ihrem taktilen Profil:",
-    "matchPack": "NARD Sovereign Pack",
-    "packDesc": "Eine Kollektion aus NARD Duft und Polo-Design."
+    "matchPack": "Sovereign Set",
+    "packDesc": "Spikenard Parfüm und Heavyweight Polo in einer Box. Warme Bernsteintöne treffen auf sanftes Salbeigrün."
   },
   "Studio": {
     "skip": "Zum Inhalt",
@@ -66,7 +66,7 @@
     "scentTexture": "Duft & Textur",
     "headlineOne": "Duft bleibt.",
     "headlineTwo": "Textur berührt.",
-    "heroDescription": "Die Tiefe des Spiknards. Der Farbton des Salbeis. Die NARD Kollektion vereint Duft und Textur in einer Signatur.",
+    "heroDescription": "Die Wärme von Bernstein, die Ruhe von Salbeigrün.",
     "explore": "Kollektion entdecken",
     "findSignature": "Signatur finden",
     "perfumeCaption": "Amber · Holz · Erde",
@@ -85,8 +85,8 @@
     "moreCollection": "Weitere Designs der Kollektion",
     "details": "Designdetails",
     "guideEyebrow": "Eine kurze Entdeckung",
-    "guideTitle": "Entdecken, was zu Ihnen passt.",
-    "guideDescription": "Drei kleine Entscheidungen für einen persönlichen Einstieg in die Kollektion.",
+    "guideTitle": "Ihre persönliche Signatur.",
+    "guideDescription": "Wählen Sie die Düfte und Texturen, die Sie ansprechen. Nach drei Fragen empfehlen wir Ihnen ein Design.",
     "guideNote": "Dieser Leitfaden empfiehlt ein Design aus der Kollektion anhand Ihrer Vorlieben.",
     "step": "Schritt {current} / {total}",
     "yourSelection": "Ihr Ausgangspunkt",
@@ -109,8 +109,9 @@
     "contact": "Kontakt",
     "contactTitle": "Ein Design im Kopf geblieben?",
     "contactAction": "Kontakt aufnehmen",
-    "contactDescription": "Schreiben Sie uns für Informationen zur Kollektion und den Designs. Ihr E-Mail-Programm öffnet sich.",
-    "backTop": "Nach oben"
+    "contactDescription": "Schreiben Sie uns zu Duftnoten, Strick oder zur Kollektion.",
+    "backTop": "Nach oben",
+    "backPhoto": "Zurück zum Foto"
   },
   "Narrative": {
     "stage1": "Duft",
@@ -124,5 +125,16 @@
     "chapter3a": "Ganz Sie.",
     "chapter3b": "Was bleibt.",
     "body3": "Duft, Textur und ihre Balance. Finden Sie Ihren eigenen Ausdruck in der NARD Kollektion."
+  },
+  "Atelier": {
+    "collection": "Kollektion",
+    "sound": "Klang",
+    "unavailable": "Kein Ton verfügbar",
+    "zoom": "Foto von {name} vergrößern",
+    "close": "Schließen",
+    "ask": "Anfragen",
+    "askAbout": "Mehr zu {name} erfahren",
+    "title": "NARD — Duft und Textur",
+    "description": "Entdecken Sie Spikenard Parfüm, das Heavyweight Polo und das Sovereign Set."
   }
 }
