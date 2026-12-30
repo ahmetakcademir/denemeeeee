@@ -338,6 +338,7 @@ html:has(dialog[open]) {overflow:hidden}
   .plate,#sovereign {scroll-margin-top:12px}
   .folio {
     --pad:clamp(10px,3svh,18px);--breath:8px;padding-top:var(--pad);display:grid;
+    background-size:auto,auto,cover,auto;
     grid-template-columns:minmax(0,.78fr) minmax(268px,1fr);grid-template-rows:auto 1fr auto;
     grid-template-areas:"photo title" "photo copy" "photo actions";column-gap:2.3vw
   }

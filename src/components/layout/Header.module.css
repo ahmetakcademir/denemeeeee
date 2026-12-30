@@ -9,7 +9,7 @@
 }
 
 .bar[data-scrolled=true] {
-  background: rgb(8 20 16 / 98%);
+  background: #081410;
   box-shadow: 0 8px 30px -19px rgb(3 8 6 / 55%);
 }
 

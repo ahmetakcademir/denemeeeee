@@ -446,14 +446,34 @@
   .specs div { grid-template-columns: 1fr; gap: 4px }
 }
 
-@media (min-width: 520px) and (max-height: 520px) {
+@media (min-width: 520px) and (max-height: 600px) {
   .spread { grid-template-columns: 41% 1fr; gap: 20px }
-  .gallery { max-width: 370px }
-  .frame { --inset: 5px }
-  .image { max-height: max(134px, calc(100svh - var(--bar) - 185px)) }
-  .controls { margin-top: 8px }
-  .legend { margin-top: 4px; font-size: .76rem }
-  .thumbs button { padding: 2px }
+  /* Place previews beside the photo so navigation stays above the fold. */
+  .gallery {
+    --photo: clamp(110px, calc(100svh - var(--bar) - 114px), 310px);
+    max-width: 370px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 44px;
+    gap: 6px;
+  }
+  .frame { --inset: 5px; align-self: center }
+  .image { max-height: var(--photo) }
+  .controls { display: contents }
+  .thumbs {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    scrollbar-width: none;
+    overscroll-behavior: contain;
+    width: 44px;
+    max-height: min(calc(var(--photo) + 10px), 100cqw - 50px);
+    gap: 4px;
+  }
+  .thumbs button { padding: 2px; flex: 0 0 44px }
+  .thumbs button:focus-visible { outline-offset: -2px }
+  .legend { grid-column: 1 / -1; margin-top: 0; font-size: .76rem }
+  .arrows { gap: 4px }
   .count { inset: 12px auto auto 12px }
   .expand { right: 6px; bottom: 6px }
   .copy h1 { font-size: clamp(2rem, 5vw, 2.6rem) }

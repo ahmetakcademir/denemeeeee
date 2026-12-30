@@ -78,6 +78,7 @@ function Viewer({ src, alt, locale, beginSwipe, endSwipe }: ViewerProps) {
   useLayoutEffect(() => {
     const panel = viewport.current;
     if (!zoomed || !panel) return;
+    panel.querySelector("button")?.focus({preventScroll: true});
     panel.scrollLeft = focus.current.x * panel.scrollWidth - panel.clientWidth / 2;
     panel.scrollTop = focus.current.y * panel.scrollHeight - panel.clientHeight / 2;
   }, [zoomed]);
@@ -161,6 +162,16 @@ function Gallery({ product, locale }: Props) {
   const { photos, name } = product;
   const count = photos.length;
   const src = photos[index];
+  const strip = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => {
+    const row = strip.current;
+    const item = row?.children[index] as HTMLElement | undefined;
+    if (!row || !item || row.scrollHeight <= row.clientHeight) return;
+    const y = item.offsetTop;
+    if (y < row.scrollTop || y + item.offsetHeight > row.scrollTop + row.clientHeight) {
+      row.scrollTop = y - (row.clientHeight - item.offsetHeight) / 2;
+    }
+  }, [index]);
   const position = pad(index + 1) + " / " + pad(count);
   function label(photo: string, i: number) {
     if (i === 0) return t.product;
@@ -201,11 +212,13 @@ function Gallery({ product, locale }: Props) {
 
   return <section id="model" className={styles.gallery} aria-label={t.gallery}
     onKeyDown={event => {
+      if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
       if (event.key !== "ArrowRight" && event.key !== "ArrowLeft") return;
       event.preventDefault();
-      // The zoom viewer remounts for each photograph. Keep the next key in the dialog.
-      if (expanded && modal.current?.contains(event.target as Node)) {
-        modal.current.querySelector("button")?.focus({preventScroll: true});
+      // A new photo remounts the viewer. Keep focus on a persistent direction control.
+      if (expanded && (event.target as HTMLElement).closest(`[data-zoomed], .${styles.zoom}`)) {
+        const controls = modal.current?.querySelectorAll<HTMLButtonElement>("." + styles.arrows + " button");
+        controls?.[event.key === "ArrowRight" ? 1 : 0]?.focus({preventScroll: true});
       }
       step(event.key === "ArrowRight" ? 1 : -1);
     }}>
@@ -230,7 +243,7 @@ function Gallery({ product, locale }: Props) {
       <span className={styles.count} aria-hidden="true">{position}</span>
     </div>
     {count > 1 && <div className={styles.controls}>
-      <div className={styles.thumbs} style={{"--photos": count} as CSSProperties}>
+      <div ref={strip} className={styles.thumbs} style={{"--photos": count} as CSSProperties}>
         {photos.map((photo, i) =>
           <button type="button" key={photo} aria-label={label(photo, i)}
             aria-pressed={index === i} onClick={() => setIndex(i)}>
