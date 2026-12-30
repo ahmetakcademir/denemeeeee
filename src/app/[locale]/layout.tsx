@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Inter, Cormorant_Garamond } from "next/font/google";
 import { NextIntlClientProvider } from "next-intl";
 import { notFound } from "next/navigation";
-import { getMessages, setRequestLocale } from "next-intl/server";
+import { getMessages, getTranslations, setRequestLocale } from "next-intl/server";
 import "@/styles/globals.css";
 
 const inter = Inter({
@@ -20,11 +20,9 @@ export const viewport: Viewport = {
   initialScale: 1,
 };
 
-export const metadata: Metadata = {
+const baseMetadata: Metadata = {
   metadataBase: new URL("https://nardparfum.com"),
   manifest: "/manifest.json",
-  title: "NARD — Scent & Texture",
-  description: "Explore NARD Spikenard fragrance, Heavyweight Polo and the Sovereign collection. Discover scent, texture and your own signature.",
   icons: {
     icon: [
       { url: "/favicon.svg", type: "image/svg+xml" },
@@ -43,6 +41,24 @@ interface LocaleLayoutProps {
 }
 
 const locales = ["tr", "en", "de", "fr"] as const;
+
+export async function generateMetadata({params}: Pick<LocaleLayoutProps, "params">): Promise<Metadata> {
+  const {locale} = await params;
+  const t = await getTranslations({locale,namespace:"Atelier"});
+  return {
+    ...baseMetadata,
+    title:t("title"),
+    description:t("description"),
+    alternates:{
+      canonical:"/" + locale + "/",
+      languages:{tr:"/tr/",en:"/en/",de:"/de/",fr:"/fr/","x-default":"/tr/"},
+    },
+    openGraph:{
+      title:t("title"),description:t("description"),siteName:"NARD",
+      url:"/" + locale + "/", images:[{url:"/perfume.webp",width:1024,height:1024,alt:"NARD Spikenard"}],
+    },
+  };
+}
 
 export function generateStaticParams() {
   return locales.map((locale) => ({ locale }));

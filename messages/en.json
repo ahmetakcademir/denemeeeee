@@ -1,6 +1,6 @@
 {
   "Navbar": {
-    "collections": "Collections",
+    "collections": "Collection",
     "quiz": "Scent Synthesizer",
     "story": "Brand Story",
     "region": "Language",
@@ -16,15 +16,15 @@
   },
   "Products": {
     "collections": "Collections",
-    "perfumeTitle": "NARD Spikenard Perfume",
-    "perfumeDesc": "A NARD fragrance concept shaped by spikenard, earthy notes and warm amber.",
-    "poloTitle": "NARD Heavyweight Polo",
-    "poloDesc": "A NARD polo design defined by its sage green tone, texture and clean lines.",
+    "perfumeTitle": "Spikenard Perfume",
+    "perfumeDesc": "Bergamot and sage give way to dry rose. Sandalwood and warm amber linger on the skin.",
+    "poloTitle": "Heavyweight Polo",
+    "poloDesc": "Sage green linen and organic cotton. A substantial knit with a finer finish at the collar and cuffs.",
     "notesTitle": "Molecular Scent Notes",
     "notesTop": "Top Notes: Himalayan Breeze, Clary Sage, Bergamot",
     "notesHeart": "Heart Notes: Pure Spikenard Oil, Dry Rose, Marble Dust",
     "notesBase": "Base Notes: Warm Amber, Sandalwood, Velvety Musk",
-    "featuresTitle": "Fabric Details",
+    "featuresTitle": "Fabric details",
     "featuresGsm": "Weight: 280 GSM Heavyweight",
     "featuresKnit": "Knit: Technical Linen & Organic Cotton",
     "featuresColor": "Color: Sage Green / Anthracite"
@@ -57,8 +57,8 @@
     "q3a3": "Supple knit structures with soft gold stitching",
     "resultTitle": "Synthesis Result",
     "resultDesc": "Synthesized based on your emotional state, scent molecules, and tactile profile:",
-    "matchPack": "NARD Sovereign Pack",
-    "packDesc": "A collection pairing the NARD fragrance and polo designs."
+    "matchPack": "Sovereign Set",
+    "packDesc": "Spikenard Perfume and Heavyweight Polo in one box. Warm amber meets the quiet tones of sage green."
   },
   "Studio": {
     "skip": "Skip to content",
@@ -66,7 +66,7 @@
     "scentTexture": "Scent & texture",
     "headlineOne": "Scent lingers.",
     "headlineTwo": "Texture speaks.",
-    "heroDescription": "The depth of spikenard. The shade of sage. A NARD collection bringing scent and texture into one signature.",
+    "heroDescription": "The warmth of amber, the calm of sage green.",
     "explore": "Explore the collection",
     "findSignature": "Find your signature",
     "perfumeCaption": "Amber · wood · earth",
@@ -78,15 +78,15 @@
     "collectionEyebrow": "The NARD collection",
     "collectionTitle": "Two expressions. One character.",
     "collectionDescription": "Explore the layers of scent and the feel of fabric. Get to know each design.",
-    "notes": "Fragrance notes",
+    "notes": "Scent notes",
     "enquire": "Enquire about this design",
     "together": "Together",
     "enquireSet": "Enquire about the collection",
     "moreCollection": "More from the collection",
     "details": "Design details",
     "guideEyebrow": "A short discovery",
-    "guideTitle": "Find what feels like you.",
-    "guideDescription": "Three small choices. A personal starting point in the collection.",
+    "guideTitle": "Find your signature.",
+    "guideDescription": "Choose the scents and textures that draw you in. Three questions lead to a piece from the collection.",
     "guideNote": "This guide suggests a design from the collection based on your preferences.",
     "step": "Step {current} / {total}",
     "yourSelection": "Your starting point",
@@ -109,8 +109,9 @@
     "contact": "Contact",
     "contactTitle": "A design on your mind?",
     "contactAction": "Get in touch",
-    "contactDescription": "Write to us for information about the collection and its designs. Your email app will open.",
-    "backTop": "Back to top"
+    "contactDescription": "Write to us about the fragrance notes, the knit or the collection.",
+    "backTop": "Back to top",
+    "backPhoto": "Back to photo"
   },
   "Narrative": {
     "stage1": "Scent",
@@ -124,5 +125,16 @@
     "chapter3a": "Your own.",
     "chapter3b": "To stay with you.",
     "body3": "Scent, texture and the balance between them. Find room for your own expression in the NARD collection."
+  },
+  "Atelier": {
+    "collection": "Collection",
+    "sound": "Ambience",
+    "unavailable": "Sound unavailable",
+    "zoom": "Enlarge photo of {name}",
+    "close": "Close",
+    "ask": "Enquire",
+    "askAbout": "Enquire about {name}",
+    "title": "NARD — Scent and Texture",
+    "description": "Explore the notes of Spikenard Perfume, the knit of the Heavyweight Polo and the Sovereign set."
   }
 }

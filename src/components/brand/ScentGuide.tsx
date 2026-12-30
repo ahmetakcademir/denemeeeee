@@ -1,27 +1,107 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { useTranslations } from "next-intl";
+import { useEffect, useRef, useState } from "react";
+import styles from "./ScentGuide.module.css";
+
+function recommend([mood, scent, texture]: number[]) {
+  if (mood === 2) return "sovereign";
+  if (scent === 0) return "spikenard";
+  return texture === 0 ? "polo" : "sovereign";
+}
+
+function Arrow() {
+  return (
+    <svg aria-hidden="true" viewBox="0 0 26 14" width="26" height="14" fill="none">
+      <path d="M1 7h23m-6-6 6 6-6 6" stroke="currentColor" strokeWidth="1.25" />
+    </svg>
+  );
+}
 
 export default function ScentGuide() {
   const t = useTranslations("Studio");
   const p = useTranslations("Products");
   const q = useTranslations("Quiz");
   const [answers, setAnswers] = useState<number[]>([]);
-  const heading = useRef<HTMLHeadingElement>(null);
-  const hasInteracted = useRef(false);
-  const complete = answers.length === 3;
-  const step = answers.length + 1;
-  const match = answers[1] === 0 && answers[0] !== 2 ? "perfume" : answers[2] === 0 && answers[0] !== 2 ? "polo" : "pack";
-  const result = match === "perfume" ? { name: p("perfumeTitle"), description: p("perfumeDesc"), image: "/perfume.webp", anchor: "spikenard" } : match === "polo" ? { name: p("poloTitle"), description: p("poloDesc"), image: "/polo.webp", anchor: "polo" } : { name: q("matchPack"), description: q("packDesc"), image: "/sovereign-pack.webp", anchor: "sovereign" };
+  const [index, setIndex] = useState(0);
+  const title = useRef<HTMLHeadingElement>(null);
+  const interacted = useRef(false);
+  const complete = index === 3;
+  const step = index + 1;
 
-  useEffect(() => { if (hasInteracted.current) heading.current?.focus({ preventScroll: true }); }, [answers.length]);
+  const result = {
+    spikenard: { name: p("perfumeTitle"), copy: p("perfumeDesc"), image: "/perfume.webp" },
+    polo: { name: p("poloTitle"), copy: p("poloDesc"), image: "/polo.webp" },
+    sovereign: { name: q("matchPack"), copy: q("packDesc"), image: "/sovereign-pack.webp" },
+  };
+  const match = recommend(answers);
+  const selection = result[match];
 
-  const choose = (answer: number) => { hasInteracted.current = true; setAnswers([...answers, answer]); };
-  return <div className="scent-guide">
-    <div className="guide-progress"><span>{complete ? t("yourSelection") : t("step", { current: step, total: 3 })}</span><div aria-hidden="true">{[1, 2, 3].map(index => <i key={index} data-active={answers.length >= index || step === index} />)}</div></div>
-    {complete ? <div className="guide-result"><Image src={result.image} width={420} height={420} alt={result.name} /><div><h3 ref={heading} tabIndex={-1}>{result.name}</h3><p>{result.description}</p><a className="text-link" href={`#${result.anchor}`}>{t("seeDetails")} <span aria-hidden="true">↗</span></a></div></div> : <div className="guide-question"><h3 ref={heading} id="question-heading" tabIndex={-1}>{t(`question${step}`)}</h3><div className="guide-answers" role="group" aria-labelledby="question-heading">{[0, 1, 2].map(index => <button key={`${step}-${index}`} type="button" onClick={() => choose(index)}><span className="answer-number">0{index + 1}</span><span>{t(`answer${step}${index + 1}`)}</span><span aria-hidden="true">↗</span></button>)}</div></div>}
-    <div className="guide-bottom">{answers.length > 0 ? <button type="button" className="text-link" onClick={() => { hasInteracted.current = true; setAnswers(complete ? [] : answers.slice(0, -1)); }}>{complete ? t("restart") : t("back")}</button> : <span>{t("guidePrivacy")}</span>}<span>{complete ? "03 / 03" : `0${step} / 03`}</span></div>
-  </div>;
+  useEffect(() => {
+    if (!interacted.current || !title.current) return;
+    title.current.focus({ preventScroll: true });
+    title.current.scrollIntoView({ block: "nearest", behavior: "instant" });
+  }, [index]);
+
+  function choose(answer: number) {
+    interacted.current = true;
+    setAnswers([...answers.slice(0, index), answer]);
+    setIndex(index + 1);
+  }
+
+  return (
+    <div className={styles.panel}>
+      <div className={styles.progress}>
+        <span id="guide-progress">
+          {complete ? t("yourSelection") : t("step", { current: step, total: 3 })}
+        </span>
+        <div className={styles.scale} aria-hidden="true">
+          {[0, 1, 2].map((part) => <i key={part} data-lit={part <= index} />)}
+        </div>
+      </div>
+      <div key={index} className={styles.stage}>
+        <h3 ref={title} tabIndex={-1} className={styles.title} id="guide-question" aria-describedby="guide-progress">
+          {complete ? selection.name : t(`question${step}`)}
+        </h3>
+        {complete ? (
+          <div className={styles.result}>
+            <Image src={selection.image} width={164} height={164} alt="" />
+            <p>{selection.copy}</p>
+            <a className={styles.link} href={`#${match}`}>
+              {t("seeDetails")} <Arrow />
+            </a>
+          </div>
+        ) : (
+          <div role="group" aria-labelledby="guide-question">
+            {[0, 1, 2].map((choice) => (
+              <button
+                className={styles.answer}
+                key={choice}
+                type="button"
+                aria-current={answers[index] === choice ? "true" : undefined}
+                onClick={() => choose(choice)}
+              >
+                <span className={styles.number} aria-hidden="true">0{choice + 1}</span>
+                <span>{t(`answer${step}${choice + 1}`)}</span>
+                <Arrow />
+              </button>
+            ))}
+          </div>
+        )}
+      </div>
+      <div className={styles.tools}>
+        {index === 0 ? (
+          <span>{t("guidePrivacy")}</span>
+        ) : (
+          <button type="button" onClick={() => setIndex(index - 1)}>{t("back")}</button>
+        )}
+        {complete && (
+          <button type="button" onClick={() => { setAnswers([]); setIndex(0); }}>
+            {t("restart")}
+          </button>
+        )}
+      </div>
+    </div>
+  );
 }

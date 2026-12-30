@@ -1,6 +1,6 @@
 {
   "Navbar": {
-    "collections": "Collections",
+    "collections": "Collection",
     "quiz": "Synthétiseur de Parfum",
     "story": "Histoire",
     "region": "Langue",
@@ -16,15 +16,15 @@
   },
   "Products": {
     "collections": "Collections",
-    "perfumeTitle": "Parfum NARD Spikenard",
-    "perfumeDesc": "Un concept de parfum NARD autour du nard, de notes terreuses et d’ambre chaleureux.",
-    "poloTitle": "Polo NARD Heavyweight",
-    "poloDesc": "Un polo NARD vert sauge aux lignes sobres et à la texture affirmée.",
+    "perfumeTitle": "Parfum Spikenard",
+    "perfumeDesc": "Bergamote et sauge laissent place à la rose séchée. Le santal et l’ambre persistent sur la peau.",
+    "poloTitle": "Polo Heavyweight",
+    "poloDesc": "Lin et coton biologique vert sauge. La maille dense s’affine au col et au bord des manches.",
     "notesTitle": "Notes de Parfum Moléculaires",
     "notesTop": "Notes de Tête: Brise de l'Himalaya, Sauge Sclarée, Bergamote",
     "notesHeart": "Notes de Cœur: Huile de Nard Pure, Rose Sèche, Poussière de Marbre",
     "notesBase": "Notes de Fond: Ambre Chaud, Bois de Santal, Musc Velouté",
-    "featuresTitle": "Détails du Tissu",
+    "featuresTitle": "Matière",
     "featuresGsm": "Poids: 280 GSM Heavyweight",
     "featuresKnit": "Maille: Lin Technique & Coton Biologique",
     "featuresColor": "Couleur: Vert Sauge / Anthracite"
@@ -57,8 +57,8 @@
     "q3a3": "Structures en maille souple avec coutures dorées",
     "resultTitle": "Résultat de la Synthèse",
     "resultDesc": "Synthétisé selon votre état émotionnel, vos molécules de parfum et votre profil tactile:",
-    "matchPack": "NARD Sovereign Pack",
-    "packDesc": "Une collection associant les créations parfum et polo NARD."
+    "matchPack": "Coffret Sovereign",
+    "packDesc": "Le parfum Spikenard et le polo Heavyweight réunis dans un coffret. Les tons chauds de l’ambre rencontrent le vert sauge."
   },
   "Studio": {
     "skip": "Aller au contenu",
@@ -66,7 +66,7 @@
     "scentTexture": "Parfum & texture",
     "headlineOne": "Le parfum reste.",
     "headlineTwo": "La texture parle.",
-    "heroDescription": "La profondeur du nard. La nuance de la sauge. Une collection NARD où parfum et texture composent une même signature.",
+    "heroDescription": "La chaleur de l’ambre, le calme du vert sauge.",
     "explore": "Découvrir la collection",
     "findSignature": "Trouver sa signature",
     "perfumeCaption": "Ambre · bois · terre",
@@ -85,8 +85,8 @@
     "moreCollection": "Autres créations de la collection",
     "details": "Détails de la création",
     "guideEyebrow": "Une courte découverte",
-    "guideTitle": "Découvrez ce qui vous ressemble.",
-    "guideDescription": "Trois petits choix pour trouver votre point de départ dans la collection.",
+    "guideTitle": "Trouvez votre signature.",
+    "guideDescription": "Choisissez les senteurs et les matières qui vous attirent. Trois questions vous guident vers une création NARD.",
     "guideNote": "Ce guide suggère une création de la collection selon vos préférences.",
     "step": "Étape {current} / {total}",
     "yourSelection": "Votre point de départ",
@@ -109,8 +109,9 @@
     "contact": "Contact",
     "contactTitle": "Une création vous inspire ?",
     "contactAction": "Écrivez-nous",
-    "contactDescription": "Contactez-nous pour en savoir plus sur la collection et ses créations. Votre application de messagerie s’ouvrira.",
-    "backTop": "En haut"
+    "contactDescription": "Écrivez-nous au sujet des notes du parfum, de la maille ou de la collection.",
+    "backTop": "En haut",
+    "backPhoto": "Retour à la photo"
   },
   "Narrative": {
     "stage1": "Parfum",
@@ -124,5 +125,16 @@
     "chapter3a": "À vous.",
     "chapter3b": "Pour vous suivre.",
     "body3": "Le parfum, la texture et leur équilibre. Faites place à votre expression dans la collection NARD."
+  },
+  "Atelier": {
+    "collection": "Collection",
+    "sound": "Ambiance",
+    "unavailable": "Son indisponible",
+    "zoom": "Agrandir la photo de {name}",
+    "close": "Fermer",
+    "ask": "Se renseigner",
+    "askAbout": "Se renseigner sur {name}",
+    "title": "NARD — Parfum et matière",
+    "description": "Découvrez les notes du parfum Spikenard, la maille du polo Heavyweight et le coffret Sovereign."
   }
 }

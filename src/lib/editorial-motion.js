@@ -7,14 +7,6 @@ function installMotionPreference(container = document.querySelector('footer')) {
   const root = document.documentElement;
   const key = 'site-motion-reduced';
   try { root.dataset.reduceMotion = localStorage.getItem(key) === 'true' ? 'true' : 'false'; } catch { root.dataset.reduceMotion = 'false'; }
-  const style = document.createElement('style');
-  style.textContent = `html[data-reduce-motion="true"] { scroll-behavior:auto!important; }
-html[data-reduce-motion="true"] *, html[data-reduce-motion="true"] *::before, html[data-reduce-motion="true"] *::after { animation:none!important; transition:none!important; scroll-behavior:auto!important; }
-.motion-preference { display:inline-flex; align-items:center; gap:8px; min-height:44px; padding:8px 12px; margin:12px 0; border:1px solid currentColor; border-radius:6px; background:transparent; color:inherit; font:inherit; font-size:12px; cursor:pointer; opacity:.8; }
-.motion-preference:hover { opacity:1; }
-.motion-preference:focus-visible { outline:2px solid currentColor; outline-offset:4px; }
-.motion-preference[aria-pressed="true"]::before { content:'✓'; }`;
-  document.head.append(style);
   const button = document.createElement('button');
   button.type = 'button';
   button.className = 'motion-preference';
@@ -30,7 +22,7 @@ html[data-reduce-motion="true"] *, html[data-reduce-motion="true"] *::before, ht
   sync();
   if (container) container.append(button);
   broadcast();
-  return () => { button.removeEventListener('click', click); button.remove(); style.remove(); };
+  return () => { button.removeEventListener('click', click); button.remove(); };
 }
 
 /** Opt-in, local-only measurement. RAF cadence is not a GPU/presentation FPS claim. */
@@ -67,7 +59,7 @@ function startFrameProbe(root = document.documentElement) {
 // Native scrolling; only visible media moves. No continuous JavaScript render loop.
 function mountEditorialMotion(scene) {
   const motion=matchMedia('(prefers-reduced-motion: reduce)');
-  const removePreference=installMotionPreference(document.querySelector('footer')); 
+  const removePreference=installMotionPreference(document.querySelector('footer'));
   let frame=0, visible=false;
   const update=()=>{frame=0;const active=visible&&!document.hidden&&!isMotionReduced();scene.dataset.motion=active?'running':'still';
     const p=active?Math.max(0,Math.min(1,-scene.getBoundingClientRect().top/Math.max(1,scene.offsetHeight))):0;
