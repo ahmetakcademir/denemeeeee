@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import {catalog,type Locale} from "@/data/catalog";
+import { season, looks } from "@/data/season";
 import { editions } from "@/data/editions";
 import InteractiveHeader from "@/components/layout/InteractiveHeader";
 import SiteFooter from "@/components/layout/SiteFooter";
@@ -35,14 +36,17 @@ export default async function CatalogPage({params}:Props){
   const items=catalog(locale);
   const product=items.find(item=>item.id===page);
   if(!product&&!sections.includes(page as Section)) notFound();
-  const related=items.filter(p=>p.id!==page).sort((a,b)=>Number(b.isNew===product?.isNew)-Number(a.isNew===product?.isNew)).slice(0,3);
+  const partners=looks.find(ids=>ids.includes(page))??[];
+  const affinity=(p:typeof items[number])=>partners.includes(p.id)?3:p.category===product?.category?2:p.kind===product?.kind?1:0;
+  const related=items.filter(p=>p.id!==page).sort((a,b)=>affinity(b)-affinity(a)).slice(0,3);
+  const guide=season[locale];
   return <>
     <a href="#main" className="skip-link">{s("skip")}</a>
     <InteractiveHeader page={page}/>
     <main id="main">
       {product ? <>
         <Detail product={product} locale={locale}/>
-        {product.kind==="wear"&&<p className="shell model-credit">{editions[locale].model}</p>}
+        {(product.kind==="wear"||product.concept)&&<p className="shell model-credit">{product.kind==="wear"?guide.fibre:product.kind==="scent"?guide.scentBrief:guide.packageBrief}</p>}
         <Related locale={locale} items={related}/>
       </> : <Showroom section={page as Section} items={items} locale={locale}/>}
     </main>

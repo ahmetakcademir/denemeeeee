@@ -24,7 +24,6 @@ export default function ProductCard({kind,id,category,title,copy,label,entries,d
     <ParallaxCard3D productType={kind}>
       <div className="plate-title">
         <span><DetailIcon type={kind}/>{category}</span>
-        <span className="plate-rule"/>
         <span>{kind==="perfume"?"Spikenard":"280 GSM"}</span>
       </div>
       <div className="card-display" data-open={open}>

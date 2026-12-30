@@ -7,7 +7,7 @@ import CustomSoundToggle from "../ui/CustomSoundToggle";
 import styles from "./Header.module.css";
 
 const languages = { tr: "Türkçe", en: "English", de: "Deutsch", fr: "Français" };
-const sections = ["collection", "season", "guide", "contact"] as const;
+const sections = ["collection", "campaign", "season", "guide", "contact"] as const;
 const catalogue = {
   tr: { products: "Ürünler", categories: "Kategoriler", collections: "Koleksiyonlar", sets: "Setler" },
   en: { products: "Products", categories: "Categories", collections: "Collections", sets: "Sets" },
@@ -118,7 +118,7 @@ export default function InteractiveHeader({ page = "" }: { page?: string }) {
 
   const current = page
     ? page === "sovereign" ? "sets" : page in labels ? page : "products"
-    : active === "collection" ? "collections" : active === "season" ? "products" : active;
+    : active === "collection" ? "collections" : (active === "season"||active === "campaign") ? "products" : active;
   const links = Object.entries({...labels, guide:t("findSignature"), contact:t("contact")}).map(([id, label]) => {
     const section = id === "guide" || id === "contact";
     return <a key={id} href={home + (section ? "#" + id : id + "/")}

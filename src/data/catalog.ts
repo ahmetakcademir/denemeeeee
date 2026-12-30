@@ -1,8 +1,13 @@
+import { objects } from "./objects";
+import { wardrobe } from "./wardrobe";
+
 export type Locale = "tr" | "en" | "de" | "fr";
 
 export interface Product {
   id: string;
   kind: "scent" | "wear" | "set";
+  category?: "polo" | "shirt" | "trouser" | "box" | "perfume";
+  model?: string;
   name: string;
   subtitle: string;
   description: string;
@@ -66,11 +71,11 @@ const designs: Design[] = [
     },
   },
   {
-    id: "polo",
+    id: "polo", category: "polo", model:"Atlas",
     kind: "wear",
     isNew: false,
     concept: false,
-    photos: ["/polo", "/atelier/polo-model", "/atelier/polo-weave"],
+    photos: ["/polo", "/atelier/polo-cast-model", "/atelier/polo-cast-side", "/atelier/polo-cast-back", "/atelier/polo-cast-move", "/atelier/polo-weave"],
     copy: {
       tr: {
         name: "Heavyweight Polo",
@@ -164,11 +169,11 @@ const designs: Design[] = [
     },
   },
   {
-    id: "kum",
+    id: "kum", category: "shirt", model:"Doruk",
     kind: "wear",
     isNew: true,
     concept: true,
-    photos: ["/atelier/kum", "/atelier/kum-model", "/atelier/kum-weave"],
+    photos: ["/atelier/kum", "/atelier/kum-cast-model", "/atelier/kum-cast-side", "/atelier/kum-cast-back", "/atelier/kum-cast-move", "/atelier/kum-weave"],
     copy: {
       tr: {
         name: "Kum Keten Gömlek",
@@ -264,5 +269,8 @@ const designs: Design[] = [
 ];
 
 export function catalog(locale: Locale): Product[] {
-  return designs.map(({ copy, ...design }) => ({ ...design, ...copy[locale] }));
+  const originals = designs.map(({ copy, ...design }) => ({ ...design, ...copy[locale] }));
+  const products = [...originals, ...wardrobe(locale), ...objects(locale)];
+  const lead = ["orman", "incir", "ada", "tas", "gece", "kemer"];
+  return [...lead.map(id => products.find(p=>p.id===id)!), ...products.filter(p=>!lead.includes(p.id))];
 }

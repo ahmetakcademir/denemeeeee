@@ -1,5 +1,10 @@
 /* NARD · Spikenard */
 :root {
+  --claret:url('/doku/nar.webp');
+  --laurel:url('/doku/defne.webp');
+  --bindery:url('/doku/kehribar.webp');
+  --soft-edge:clamp(12px,1.2vw,20px);
+  --fade-sides:linear-gradient(90deg,transparent,#000 8% 92%,transparent);
   color-scheme:dark;
   --ink:#080f0d; --ivory:#faf5e9; --brass:#e6c48a; --sage:#b6d5ba;
   --muted:#c1c9c0; --line:rgb(213 220 194 / 18%);
@@ -9,6 +14,13 @@
   --space:clamp(22px,6.35vw,122px);
   --gap:clamp(26px,3vw,56px);
   --ease:cubic-bezier(.22,.72,.18,1);
+}
+@media(max-width:640px) {
+  :root {
+    --claret:url('/doku/nar-420.webp');
+    --laurel:url('/doku/defne-420.webp');
+    --bindery:url('/doku/kehribar-420.webp');
+  }
 }
 * {box-sizing:border-box}
 [hidden]{display:none!important}
@@ -78,28 +90,42 @@ svg {flex:none;display:block}
 .perspective {height:100%;perspective:1850px}
 .folio,.sovereign {
   --accent:var(--brass);
-  border:1px solid color-mix(in srgb,var(--accent) 38%,transparent);
-  background:#111610;box-shadow:0 18px 54px -28px #000b;
+  --cloth:var(--laurel);
+  background:linear-gradient(110deg,#060c0747,transparent 52%,#0e0a0829),
+    linear-gradient(0deg,#0508066e 3%,#090f0ab8 24%,transparent 52%,#08060514 90%,#0506054a),
+    var(--cloth) center / 100% 100% no-repeat,#17130e;
+  border-radius:var(--soft-edge);
+  box-shadow:0 18px 45px -24px #000c;
+  text-shadow:0 1px 8px #060905;
 }
 .folio {
   --pad:clamp(16px,min(2.25vw,3svh),32px);
   --breath:clamp(10px,1.65svh,20px);
   position:relative;display:flex;flex-direction:column;height:100%;
-  padding:0 var(--pad) var(--pad);transition:transform .57s var(--ease),border-color .4s,box-shadow .4s;
-  background:linear-gradient(146deg,#241e15 0%,#15160f 48%,#14120e 100%);
+  padding:0 var(--pad) var(--pad);transition:transform .57s var(--ease),box-shadow .4s;
 }
-.folio.polo {--accent:var(--sage);background:linear-gradient(146deg,#1c3029 0%,#101e19 52%,#0e1915)}
-.folio::before {content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .48s;
+.folio.polo {--accent:var(--sage);--cloth:var(--laurel)}
+.folio .button,.sovereign .button {text-shadow:none}
+.folio .plate-title {justify-content:space-between;font-weight:500;text-shadow:0 1px 5px #000,0 1px 11px #000}
+.folio .card-actions {border:0}
+:is(.folio,.sovereign) .button.solid {border:0;border-radius:9px;box-shadow:inset 0 1px 0 #fffbe2a8,0 5px 12px #0003}
+:is(.folio,.sovereign) .button.solid::after {content:none}
+.folio .plate-copy,.sovereign p {color:#e5e5d9}
+.folio .plate-title,.folio .card-actions {position:relative}
+.folio::before {border-radius:inherit;content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .48s;
   background:radial-gradient(ellipse at var(--light-x,50%) var(--light-y,30%),color-mix(in srgb,var(--accent) 11%,transparent),transparent 62%)}
 .plate-title {flex:none;height:clamp(43px,6.9svh,66px);gap:16px;letter-spacing:.14em;font-size:.65rem;font-weight:500;color:var(--accent);text-transform:uppercase}
 .plate-title span {gap:9px}
-.plate-title .plate-rule {flex:1;height:1px;background:color-mix(in srgb,var(--accent) 26%,transparent)}
 .plate-title span:last-child {font-size:.62rem}
 .card-display {flex:1;min-height:0}
 .card-face,.photograph,.photograph picture {width:100%;height:100%;display:block}
-.photograph {position:relative;cursor:pointer;background:#101513;overflow:hidden}
-.folio .photograph {border:1px solid color-mix(in srgb,var(--accent) 34%,transparent);padding:4px}
-.photograph picture {overflow:hidden;position:relative}
+.photograph {position:relative;cursor:pointer;overflow:hidden}
+.photograph picture {
+  overflow:hidden;position:relative;
+  mask-image:var(--fade-sides),linear-gradient(transparent,#000 14%,#000 82%,transparent);
+  mask-composite:intersect;
+}
+.folio .photograph {width:calc(100% + var(--pad) * 1.45);margin-inline:calc(var(--pad) * -.725)}
 .photograph img {width:100%;height:100%;object-fit:cover;transition:transform 1.05s var(--ease)}
 .expand,.close {width:44px;height:44px;display:grid;place-items:center;position:absolute;right:16px;bottom:16px;color:var(--ivory);border:1px solid #eee7cd70;background:#08110dcc;border-radius:50%;transition:color .3s,background .3s}
 
@@ -131,7 +157,7 @@ html:has(dialog[open]) {overflow:hidden}
 .detail svg {color:var(--accent);transition:transform .38s var(--ease)}
 .detail[aria-expanded=true] svg {transform:rotate(45deg)}
 .card-actions .button {min-height:45px;min-width:142px;padding:10px 18px;gap:13px}
-.card-notes {height:100%;display:flex;flex-direction:column;justify-content:center;animation:turn .42s var(--ease);padding:clamp(12px,2.4vw,42px);border:1px solid var(--line);background:#0306022b}
+.card-notes {height:100%;display:flex;flex-direction:column;justify-content:center;animation:turn .42s var(--ease);padding:clamp(12px,2.4vw,42px);border-radius:var(--soft-edge);background:#05090999}
 .card-face picture {animation:turn .4s var(--ease)}
 @keyframes turn {from{opacity:.4;transform:perspective(900px) rotateY(-6deg)}}
 .card-notes h4 {font:italic 400 clamp(1.65rem,2.3vw,2.5rem)/1.1 var(--display);margin:0 0 14px}
@@ -140,7 +166,7 @@ html:has(dialog[open]) {overflow:hidden}
 .card-notes dt {font-size:.66rem;letter-spacing:.09em;text-transform:uppercase;color:var(--accent)}
 .card-notes dd {font-size:clamp(.84rem,1.13vw,1.025rem);line-height:1.5;color:#e1e0d7}
 
-.sovereign {margin-top:var(--gap);display:grid;grid-template-columns:1.08fr 1fr;background:linear-gradient(108deg,#0e1f19,#10241e 60%,#0a1613)}
+.sovereign {margin-top:var(--gap);display:grid;grid-template-columns:1.08fr 1fr;--cloth:var(--bindery);background:linear-gradient(108deg,#0a100b44,#090c0adb 61%,#0a100cac),var(--cloth) center / cover,#142019}
 .sovereign .photograph {min-height:min(49svh,492px)}
 .sovereign picture {position:absolute;inset:0}
 .set-copy {align-self:center;padding:clamp(30px,min(4.65vw,6svh),78px)}
@@ -172,7 +198,7 @@ html:has(dialog[open]) {overflow:hidden}
 .motion-preference::before {content:"";width:12px;height:12px;border:1px solid var(--brass);background:transparent}
 .motion-preference[aria-pressed=true]::before {background:var(--brass);box-shadow:inset 0 0 0 2px var(--ink)}
 @media(hover:hover) and (pointer:fine) {
-  .perspective:hover .folio {border-color:color-mix(in srgb,var(--accent) 70%,transparent);box-shadow:0 20px 60px -34px color-mix(in srgb,var(--accent) 28%,#000)}
+  .perspective:hover .folio {box-shadow:0 20px 60px -34px color-mix(in srgb,var(--accent) 28%,#000)}
   .perspective:hover .folio::before {opacity:1}
   .photograph:hover img {transform:scale(1.045)}
   .button.outline:hover,.button.solid:hover {color:var(--ink);border-color:var(--ivory);background:var(--ivory);box-shadow:0 9px 22px #0003}
@@ -372,22 +398,10 @@ html[data-reduce-motion=true] .photograph:hover img {transform:none}
 /* The wide card link sits below the independent zoom and note controls. */
 .sovereign {position:relative}
 .card-hit::after {position:absolute;content:"";inset:0;z-index:2}
-.card-hit:focus-visible::after {outline:2px solid var(--brass);outline-offset:4px}
+.card-hit:focus-visible::after {outline:2px solid var(--brass);outline-offset:4px;border-radius:var(--soft-edge)}
 .folio .detail,.card-actions .button,.set-copy .button,.photograph .expand {position:relative;z-index:3}
 .photograph .expand {position:absolute}
 .model-credit {font-size:.755rem;color:var(--muted);padding-bottom:26px}
-.folio::after,.sovereign::after {
-  content:"";position:absolute;pointer-events:none;inset:-1px;
-  background:linear-gradient(var(--accent),var(--accent)) top left / 24px 1px,
-  linear-gradient(var(--accent),var(--accent)) top left / 1px 24px,
-  linear-gradient(var(--accent),var(--accent)) bottom right / 24px 1px,
-  linear-gradient(var(--accent),var(--accent)) bottom right / 1px 24px;
-  background-repeat:no-repeat
-}
-.plate-title .plate-rule {position:relative}
-.plate-rule::after {content:"";position:absolute;left:50%;background:var(--accent);width:5px;height:5px;transform:rotate(45deg)}
-.folio {background-image:repeating-linear-gradient(127deg,#f8d99a04 0 1px,transparent 1px 4px),linear-gradient(146deg,#241e15,#15160f 48%,#14120e)}
-.folio.polo {background-image:repeating-linear-gradient(37deg,#e2ffe806 0 1px,transparent 1px 3px),linear-gradient(146deg,#1c3029,#101e19 52%,#0e1915)}
 @media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
   html:not([data-reduce-motion=true]) :is(.folio,.sovereign):has(.card-hit:hover) .photograph img {transform:scale(1.025)}
 }

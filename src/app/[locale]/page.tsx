@@ -1,7 +1,7 @@
 import Image from "next/image";
 import {getTranslations, setRequestLocale} from "next-intl/server";
 import SiteFooter from "@/components/layout/SiteFooter";
-import {NewSeason} from "@/components/catalog/Showroom";
+import {NewSeason, Campaign} from "@/components/catalog/Showroom";
 import InteractiveHeader from "@/components/layout/InteractiveHeader";
 import ScentGuide from "@/components/brand/ScentGuide";
 import LivingNarrative from "@/components/brand/LivingNarrative";
@@ -87,6 +87,7 @@ export default async function Home({params}:{params:Promise<{locale:Locale}>}) {
           })}</div>
         </section>}
       </section>
+      <Campaign locale={locale}/>
       <NewSeason locale={locale}/>
       <section id="guide" className="guide-section" aria-labelledby="guide-title">
         <div className="shell guide-layout">

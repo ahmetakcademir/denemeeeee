@@ -1,16 +1,19 @@
 "use client";
 
 import Image from "next/image";
-import { useRef, useState, type TouchEvent } from "react";
+import { type CSSProperties, useLayoutEffect, useSyncExternalStore, useRef, useState, type MouseEvent, type TouchEvent } from "react";
 import type { Locale, Product } from "@/data/catalog";
 import { Arrow } from "../brand/Marks";
 import styles from "./Detail.module.css";
+import { candidates } from "./pictures";
 
 const text = {
   tr: {
     products: "Ürünler", path: "Sayfa yolu", scent: "Parfüm", wear: "Giyim", set: "Set",
     concept: "Tasarım önizlemesi", gallery: "Fotoğraflar", photo: "Fotoğraf",
-    model: "Erkek model üzerinde", weave: "Kumaşın dokusu", closeUp: "Şişe detayı",
+    polo: "Polo yaka", shirt: "Gömlek", trouser: "Pantolon", box: "Kutu", perfume: "Parfüm",
+    zoom: "Yakınlaştır", fit: "Ekrana sığdır", product: "Ürün çekimi", pose: "Poz",
+    model: "Model", weave: "Kumaşın dokusu", closeUp: "Şişe detayı",
     previous: "Önceki fotoğraf", next: "Sonraki fotoğraf", expand: "Fotoğrafı büyüt", close: "Kapat",
     gift: "Hediye notu ekle", edit: "Hediye notunu düzenle", note: "Hediye notu",
     hint: "Notun, bilgi talebine eklenir.", ask: "Bilgi al", askNote: "Notumla bilgi al",
@@ -19,7 +22,9 @@ const text = {
   en: {
     products: "Products", path: "Breadcrumb", scent: "Fragrance", wear: "Clothing", set: "Set",
     concept: "Design preview", gallery: "Gallery", photo: "Photo",
-    model: "On a male model", weave: "Fabric texture", closeUp: "Bottle detail",
+    polo: "Polo shirt", shirt: "Shirt", trouser: "Trousers", box: "Box", perfume: "Fragrance",
+    zoom: "Zoom in", fit: "Fit to screen", product: "Product view", pose: "Pose",
+    model: "Model", weave: "Fabric texture", closeUp: "Bottle detail",
     previous: "Previous photo", next: "Next photo", expand: "Enlarge photo", close: "Close",
     gift: "Add a gift note", edit: "Edit gift note", note: "Gift note",
     hint: "Your note will be included in your enquiry.", ask: "Enquire", askNote: "Enquire with note",
@@ -28,7 +33,9 @@ const text = {
   de: {
     products: "Produkte", path: "Seitenpfad", scent: "Duft", wear: "Kleidung", set: "Set",
     concept: "Designvorschau", gallery: "Galerie", photo: "Foto",
-    model: "Am männlichen Model", weave: "Stoffstruktur", closeUp: "Flakondetail",
+    polo: "Poloshirt", shirt: "Hemd", trouser: "Hose", box: "Box", perfume: "Parfüm",
+    zoom: "Vergrößern", fit: "Einpassen", product: "Produktansicht", pose: "Pose",
+    model: "Model", weave: "Stoffstruktur", closeUp: "Flakondetail",
     previous: "Vorheriges Foto", next: "Nächstes Foto", expand: "Foto vergrößern", close: "Schließen",
     gift: "Grußtext hinzufügen", edit: "Grußtext bearbeiten", note: "Grußtext",
     hint: "Dein Text wird deiner Anfrage beigefügt.", ask: "Anfragen", askNote: "Mit Grußtext anfragen",
@@ -37,7 +44,9 @@ const text = {
   fr: {
     products: "Produits", path: "Fil d’Ariane", scent: "Parfum", wear: "Vêtement", set: "Coffret",
     concept: "Aperçu de la création", gallery: "Galerie", photo: "Photo",
-    model: "Porté par un mannequin homme", weave: "Texture du tissu", closeUp: "Détail du flacon",
+    polo: "Polo", shirt: "Chemise", trouser: "Pantalon", box: "Boîte", perfume: "Parfum",
+    zoom: "Agrandir", fit: "Vue entière", product: "Vue du produit", pose: "Pose",
+    model: "Mannequin", weave: "Texture du tissu", closeUp: "Détail du flacon",
     previous: "Photo précédente", next: "Photo suivante", expand: "Agrandir la photo", close: "Fermer",
     gift: "Joindre un mot", edit: "Modifier le mot", note: "Message cadeau",
     hint: "Votre mot sera joint à votre demande.", ask: "Se renseigner", askNote: "Demande avec mon mot",
@@ -48,9 +57,104 @@ const text = {
 type Props = { product: Product; locale: Locale };
 const pad = (value: number) => String(value).padStart(2, "0");
 
+type ViewerProps = {
+  src: string;
+  alt: string;
+  locale: Locale;
+  beginSwipe: (event: TouchEvent) => void;
+  endSwipe: (event: TouchEvent) => void;
+};
+
+function Viewer({ src, alt, locale, beginSwipe, endSwipe }: ViewerProps) {
+  const t = text[locale];
+  const [zoomed, setZoomed] = useState(false);
+  const viewport = useRef<HTMLDivElement>(null);
+  const drag = useRef<{ x: number; y: number; left: number; top: number } | null>(null);
+  const moved = useRef(false);
+  const focus = useRef({ x: 0.5, y: 0.5 });
+  const action = zoomed ? t.fit : t.zoom;
+
+  // Let the browser pan larger images natively, including touch inertia.
+  useLayoutEffect(() => {
+    const panel = viewport.current;
+    if (!zoomed || !panel) return;
+    panel.scrollLeft = focus.current.x * panel.scrollWidth - panel.clientWidth / 2;
+    panel.scrollTop = focus.current.y * panel.scrollHeight - panel.clientHeight / 2;
+  }, [zoomed]);
+
+  function toggle(event: MouseEvent<HTMLButtonElement>) {
+    if (event.detail && moved.current) return;
+    const panel = viewport.current;
+    const image = panel?.querySelector("img");
+    focus.current = { x: .5, y: .5 };
+    if (panel && image && image.naturalWidth && event.detail && !zoomed) {
+      const box = panel.getBoundingClientRect();
+      const fit = Math.min(box.width / image.naturalWidth, box.height / image.naturalHeight);
+      focus.current = {
+        x: .5 + (event.clientX - box.left - box.width / 2) / (image.naturalWidth * fit),
+        y: .5 + (event.clientY - box.top - box.height / 2) / (image.naturalHeight * fit),
+      };
+    }
+    setZoomed(!zoomed);
+  }
+
+  return <>
+    <button type="button" className={styles.zoom} aria-label={action}
+      onClick={() => {focus.current = {x: .5, y: .5}; setZoomed(!zoomed);}}>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
+        <circle cx="10" cy="10" r="7.4"/><path d="M15.5 15.5L22 22M6 10h8"/>
+        {!zoomed && <path d="M10 6v8"/>}
+      </svg>
+      {action}
+    </button>
+    <div className={styles.fullImage} ref={viewport} data-zoomed={zoomed}
+      onTouchStart={zoomed ? undefined : beginSwipe} onTouchEnd={zoomed ? undefined : endSwipe}
+      onKeyDown={event => {
+        if (!zoomed || !event.shiftKey || !event.key.startsWith("Arrow")) return;
+        event.preventDefault();
+        event.stopPropagation();
+        event.currentTarget.scrollBy({
+          left: event.key === "ArrowLeft" ? -80 : event.key === "ArrowRight" ? 80 : 0,
+          top: event.key === "ArrowUp" ? -80 : event.key === "ArrowDown" ? 80 : 0,
+        });
+      }}>
+      <button type="button" aria-label={action + " · " + alt} onClick={toggle}
+        onPointerDown={event => {
+          moved.current = false;
+          const panel = viewport.current;
+          if (!zoomed || !panel || event.pointerType === "touch" || event.button !== 0) return;
+          event.currentTarget.setPointerCapture(event.pointerId);
+          drag.current = { x: event.clientX, y: event.clientY, left: panel.scrollLeft, top: panel.scrollTop };
+        }}
+        onPointerMove={event => {
+          const panel = viewport.current;
+          const origin = drag.current;
+          if (!origin || !panel) return;
+          const dx = origin.x - event.clientX;
+          const dy = origin.y - event.clientY;
+          if (Math.abs(dx) + Math.abs(dy) > 4) moved.current = true;
+          panel.scrollTo(origin.left + dx, origin.top + dy);
+        }}
+        onLostPointerCapture={() => { drag.current = null; }}>
+        <Image src={src + ".webp"} alt={alt} fill loading="eager" draggable={false}
+          onLoad={({ currentTarget: image }) => {
+            viewport.current?.style.setProperty("--ratio", String(image.naturalWidth / image.naturalHeight));
+          }}/>
+      </button>
+    </div>
+  </>;
+}
+
+function watchAnchor(update:()=>void){
+  window.addEventListener("hashchange",update);
+  return ()=>window.removeEventListener("hashchange",update);
+}
+
 function Gallery({ product, locale }: Props) {
   const t = text[locale];
-  const [index, setIndex] = useState(0);
+  const openModel=useSyncExternalStore(watchAnchor,()=>location.hash==="#model",()=>false);
+  const [picked, setIndex] = useState<number|null>(null);
+  const index=picked??(openModel&&product.model?1:0);
   const [expanded, setExpanded] = useState(false);
   const modal = useRef<HTMLDialogElement>(null);
   const start = useRef<{ x: number; y: number } | null>(null);
@@ -59,15 +163,19 @@ function Gallery({ product, locale }: Props) {
   const src = photos[index];
   const position = pad(index + 1) + " / " + pad(count);
   function label(photo: string, i: number) {
-    if (photo.endsWith("-model")) return t.model;
+    if (i === 0) return t.product;
+    if (product.kind === "wear" && /-(model|side|back|front|move)$/.test(photo)) {
+      return (product.model || t.model) + " · " + t.pose + " " + i;
+    }
     if (photo.endsWith("-weave")) return t.weave;
-    if (photo.endsWith("-close")) return t.closeUp;
+    if (product.kind === "scent" && photo.endsWith("-close")) return t.closeUp;
     return t.photo + " " + (i + 1);
   }
-  const alt = name + " · " + label(src, index);
+  const description = label(src, index);
+  const alt = name + " · " + description;
 
   function step(direction: number) {
-    setIndex(current => (current + direction + count) % count);
+    setIndex((index + direction + count) % count);
   }
 
   function beginSwipe(event: TouchEvent) {
@@ -91,10 +199,14 @@ function Gallery({ product, locale }: Props) {
     <button type="button" aria-label={t.next} onClick={() => step(1)}><Arrow/></button>
   </>;
 
-  return <section className={styles.gallery} aria-label={t.gallery}
+  return <section id="model" className={styles.gallery} aria-label={t.gallery}
     onKeyDown={event => {
       if (event.key !== "ArrowRight" && event.key !== "ArrowLeft") return;
       event.preventDefault();
+      // The zoom viewer remounts for each photograph. Keep the next key in the dialog.
+      if (expanded && modal.current?.contains(event.target as Node)) {
+        modal.current.querySelector("button")?.focus({preventScroll: true});
+      }
       step(event.key === "ArrowRight" ? 1 : -1);
     }}>
     <div className={styles.frame}>
@@ -102,9 +214,12 @@ function Gallery({ product, locale }: Props) {
         aria-label={t.expand + " · " + alt} onTouchStart={beginSwipe} onTouchEnd={endSwipe}
         onClick={() => {setExpanded(true); modal.current?.showModal();}}>
         <picture key={src}>
-          <source sizes="(max-width: 800px) 92vw, (max-width: 1440px) 44vw, 640px"
-            srcSet={src + "-480.webp 480w, " + src + "-768.webp 768w, " + src + ".webp " + (src.startsWith("/atelier/") ? 1100 : 1024) + "w"}/>
-          <Image src={src + ".webp"} alt={alt} fill loading="eager" fetchPriority="high"/>
+          {!expanded && <source sizes="(max-width: 800px) 92vw, (max-width: 1440px) 44vw, 640px"
+            srcSet={candidates(src)}/>}
+          <Image src={src + ".webp"} alt={alt} fill loading="eager" fetchPriority="high"
+            onLoad={({ currentTarget: img }) => {
+              if (img.naturalHeight) img.parentElement?.style.setProperty("--ratio", String(img.naturalWidth / img.naturalHeight));
+            }}/>
         </picture>
         <span className={styles.expand}>
           <svg width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4">
@@ -112,12 +227,10 @@ function Gallery({ product, locale }: Props) {
           </svg>
         </span>
       </button>
-      <span className={styles.count} aria-live="polite" aria-atomic="true">
-        <span className="sr-only">{alt} </span>{position}
-      </span>
+      <span className={styles.count} aria-hidden="true">{position}</span>
     </div>
     {count > 1 && <div className={styles.controls}>
-      <div className={styles.thumbs}>
+      <div className={styles.thumbs} style={{"--photos": count} as CSSProperties}>
         {photos.map((photo, i) =>
           <button type="button" key={photo} aria-label={label(photo, i)}
             aria-pressed={index === i} onClick={() => setIndex(i)}>
@@ -125,7 +238,10 @@ function Gallery({ product, locale }: Props) {
           </button>
         )}
       </div>
-      <div className={styles.arrows}>{arrows}</div>
+      <div className={styles.legend}>
+        <span aria-live="polite" aria-atomic="true">{description}</span>
+        <div className={styles.arrows}>{arrows}</div>
+      </div>
     </div>}
     <dialog ref={modal} className={styles.lightbox} aria-label={name}
       onClose={() => setExpanded(false)} onClick={e => { if (e.target === e.currentTarget) modal.current?.close(); }}>
@@ -134,11 +250,9 @@ function Gallery({ product, locale }: Props) {
           <path d="M4 4l14 14M4 18 18 4"/>
         </svg>
       </button>
-      <div className={styles.fullImage} onTouchStart={beginSwipe} onTouchEnd={endSwipe}>
-        {expanded && <Image key={src} src={src + ".webp"} alt={alt} fill loading="eager"/>}
-      </div>
+      {expanded && <Viewer key={src} src={src} alt={alt} locale={locale} beginSwipe={beginSwipe} endSwipe={endSwipe}/>}
       <div className={styles.caption}>
-        <span aria-live="polite" aria-atomic="true">{position}</span>
+        <span aria-live="polite" aria-atomic="true">{position} · {description}</span>
         {count > 1 && <div className={styles.arrows}>{arrows}</div>}
       </div>
     </dialog>
@@ -176,7 +290,7 @@ function Enquiry({ product, locale }: Props) {
 
 export default function Detail({ product, locale }: Props) {
   const t = text[locale];
-  return <article className={"shell " + styles.detail} data-kind={product.kind} aria-labelledby="product-name">
+  return <article className={"shell " + styles.detail} data-kind={product.kind} data-category={product.category} aria-labelledby="product-name">
     <nav className={styles.crumb} aria-label={t.path}>
       <a href={"/" + locale + "/"}>NARD</a>
       <a href={"/" + locale + "/products/"}>{t.products}</a>
@@ -186,7 +300,7 @@ export default function Detail({ product, locale }: Props) {
       <Gallery key={product.id} product={product} locale={locale}/>
       <div className={styles.copy}>
         <p className={styles.category}>
-          {t[product.kind]}{product.concept && <span>{t.concept}</span>}
+          {t[product.category ?? product.kind]}{product.concept && <span>{t.concept}</span>}
         </p>
         <h1 id="product-name">{product.name}</h1>
         <p className={styles.subtitle}>{product.subtitle}</p>
