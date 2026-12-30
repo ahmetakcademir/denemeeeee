@@ -30,7 +30,7 @@ svg {flex:none;display:block}
 .skip-link:focus {top:12px}
 .sr-only {clip-path:inset(50%);width:1px;height:1px;position:absolute;white-space:nowrap;overflow:hidden}
 .shell {width:min(100% - 2 * var(--space),1300px);margin-inline:auto}
-.button,.pair,.down,.collection-heading,.collection-heading nav,.plate-title,.plate-title span,.card-actions,.detail,.site-footer,.site-footer a,.contact a {display:flex;align-items:center}
+.button,.pair,.collection-heading,.collection-heading nav,.plate-title,.plate-title span,.card-actions,.detail,.site-footer,.site-footer a,.contact a {display:flex;align-items:center}
 .button {
   --edge:var(--accent,var(--brass));
   position:relative;isolation:isolate;justify-content:center;
@@ -47,7 +47,7 @@ svg {flex:none;display:block}
 /* Full-bleed landscape. A separate portrait composition keeps both peaks in view. */
 .signature {
   min-height:calc(100svh - var(--bar));isolation:isolate;overflow:hidden;display:grid;
-  place-items:center;position:relative;padding:64px 18px 98px;text-align:center;
+  place-items:center;position:relative;padding:62px 18px;text-align:center;
   background:#0b211b;
 }
 .landscape {position:absolute;inset:-1px;z-index:-2;transform:translateY(var(--scene-shift,0px)) scale(var(--scene-scale,1))}
@@ -63,8 +63,6 @@ svg {flex:none;display:block}
 .imprint p {max-width:30em;color:#f2e8d5;font:italic 400 clamp(1.45rem,2vw,2rem)/1.3 var(--display);text-wrap:balance;margin-top:clamp(22px,3.4svh,42px);text-shadow:0 2px 12px #051612}
 .pair {justify-content:center;gap:16px;margin-top:clamp(32px,5svh,56px)}
 .pair .button {min-width:clamp(198px,16.5vw,265px);min-height:56px}
-.down {position:absolute;height:52px;width:52px;justify-content:center;bottom:clamp(19px,3.7svh,46px);color:#f3d19a;border:1px solid #e6c48a61;border-radius:50%;background:#0a18133d;transition:translate .4s}
-.down svg {width:23px;height:23px}
 /* Each product is a fixed-format leaf. Flipping from photograph to notes
    reuses its interior instead of pushing the actions past the fold. */
 .collection {--heading:clamp(86px,13.3svh,144px);padding-bottom:clamp(62px,8vw,124px);padding-top:clamp(28px,6svh,72px);scroll-margin-top:calc(-1 * clamp(28px,6svh,72px))}
@@ -99,7 +97,7 @@ svg {flex:none;display:block}
 .plate-title span:last-child {font-size:.62rem}
 .card-display {flex:1;min-height:0}
 .card-face,.photograph,.photograph picture {width:100%;height:100%;display:block}
-.photograph {position:relative;isolation:isolate;cursor:zoom-in;background:#101513;overflow:hidden}
+.photograph {position:relative;cursor:pointer;background:#101513;overflow:hidden}
 .folio .photograph {border:1px solid color-mix(in srgb,var(--accent) 34%,transparent);padding:4px}
 .photograph picture {overflow:hidden;position:relative}
 .photograph img {width:100%;height:100%;object-fit:cover;transition:transform 1.05s var(--ease)}
@@ -109,7 +107,7 @@ svg {flex:none;display:block}
 .photograph picture {container-type:size}
 .perfume .photograph {--backdrop:url('/perfume-480.webp')}
 .polo .photograph {--backdrop:url('/polo-480.webp')}
-.sovereign .photograph {--backdrop:url('/sovereign-pack-480.webp')}
+.sovereign .photograph {--backdrop:url('/atelier/sovereign-480.webp')}
 @container (aspect-ratio > 1.36) {
   .photograph picture::before {
     content:"";position:absolute;inset:-12%;
@@ -134,7 +132,7 @@ html:has(dialog[open]) {overflow:hidden}
 .detail[aria-expanded=true] svg {transform:rotate(45deg)}
 .card-actions .button {min-height:45px;min-width:142px;padding:10px 18px;gap:13px}
 .card-notes {height:100%;display:flex;flex-direction:column;justify-content:center;animation:turn .42s var(--ease);padding:clamp(12px,2.4vw,42px);border:1px solid var(--line);background:#0306022b}
-.card-face {animation:turn .4s var(--ease)}
+.card-face picture {animation:turn .4s var(--ease)}
 @keyframes turn {from{opacity:.4;transform:perspective(900px) rotateY(-6deg)}}
 .card-notes h4 {font:italic 400 clamp(1.65rem,2.3vw,2.5rem)/1.1 var(--display);margin:0 0 14px}
 .card-notes dl,.card-notes dl>div {display:grid}
@@ -182,7 +180,6 @@ html:has(dialog[open]) {overflow:hidden}
   .detail:hover {color:var(--accent)}
   .detail:not([aria-expanded=true]):hover svg {transform:rotate(90deg)}
   .photograph:hover .expand,.close:hover {background:var(--ivory);color:var(--ink)}
-  .down:hover {translate:0 5px}
   .collection-heading a:hover,.site-footer a:not(.brand):hover,.motion-preference:hover {color:var(--brass)}
   .contact a:hover {color:var(--ivory)}
 }
@@ -226,7 +223,7 @@ html:has(dialog[open]) {overflow:hidden}
   .back-top {justify-self:end}
 }
 @media(max-aspect-ratio:4/5){
-  .signature {padding:18svh 14px 10svh}
+  .signature {padding:14svh 14px 10svh}
   .signature::before {background:linear-gradient(#03141316,transparent 23%,#08191244 46%,#09231715 72%,#020a07a8)}
   .crest {margin-bottom:3svh}
   .crest svg {height:clamp(50px,8svh,82px)}
@@ -237,7 +234,6 @@ html:has(dialog[open]) {overflow:hidden}
   .pair {width:min(100%,274px);display:grid;grid-template-columns:1fr;gap:12px;margin-top:clamp(21px,4svh,38px)}
   .pair .button {min-height:49px;min-width:0;padding:11px 12px;gap:12px}
   .button {letter-spacing:.09em}
-  .down {bottom:17px;width:44px;height:44px}
   .collection {--heading:112px;padding-bottom:62px}
   .collection-heading {flex-direction:column;align-items:flex-start;gap:2px;justify-content:center}
   .collection-heading h2 {font-size:2.6rem}
@@ -284,7 +280,6 @@ html:has(dialog[open]) {overflow:hidden}
   .pair {margin-top:22px;gap:9px}
   .pair .button {min-height:44px;padding:9px 12px}
   .imprint p {margin-top:15px}
-  .down {bottom:8px}
 }
 @media(max-width:355px) {
   .detail {font-size:.75rem}
@@ -307,7 +302,6 @@ html:has(dialog[open]) {overflow:hidden}
   .imprint p {font-size:1.23rem;margin-top:14px;max-width:90vw}
   .crest {margin-bottom:15px}
   .crest svg {height:12svh}
-  .down {display:none}
   .pair {margin-top:20px;display:flex;width:auto}
   .pair .button {min-height:44px;padding:9px 15px;min-width:185px}
   .collection {--heading:54px}
@@ -352,8 +346,7 @@ html:has(dialog[open]) {overflow:hidden}
   .detail {font-size:.76rem}
 }
 @media (max-height:630px) and (max-width:519px) {
-  .signature {padding:36px 14px 76px}
-  .down {bottom:14px}
+  .signature {padding:36px 14px}
 }
 @media (prefers-reduced-motion: reduce) {
   html {scroll-behavior:auto}
@@ -375,4 +368,36 @@ html[data-reduce-motion=true] .photograph:hover img {transform:none}
 @media(max-width:355px) {
   .card-notes dl>div {padding-block:4px}
   .card-notes dd {line-height:1.3}
+}
+/* The wide card link sits below the independent zoom and note controls. */
+.sovereign {position:relative}
+.card-hit::after {position:absolute;content:"";inset:0;z-index:2}
+.card-hit:focus-visible::after {outline:2px solid var(--brass);outline-offset:4px}
+.folio .detail,.card-actions .button,.set-copy .button,.photograph .expand {position:relative;z-index:3}
+.photograph .expand {position:absolute}
+.model-credit {font-size:.755rem;color:var(--muted);padding-bottom:26px}
+.folio::after,.sovereign::after {
+  content:"";position:absolute;pointer-events:none;inset:-1px;
+  background:linear-gradient(var(--accent),var(--accent)) top left / 24px 1px,
+  linear-gradient(var(--accent),var(--accent)) top left / 1px 24px,
+  linear-gradient(var(--accent),var(--accent)) bottom right / 24px 1px,
+  linear-gradient(var(--accent),var(--accent)) bottom right / 1px 24px;
+  background-repeat:no-repeat
+}
+.plate-title .plate-rule {position:relative}
+.plate-rule::after {content:"";position:absolute;left:50%;background:var(--accent);width:5px;height:5px;transform:rotate(45deg)}
+.folio {background-image:repeating-linear-gradient(127deg,#f8d99a04 0 1px,transparent 1px 4px),linear-gradient(146deg,#241e15,#15160f 48%,#14120e)}
+.folio.polo {background-image:repeating-linear-gradient(37deg,#e2ffe806 0 1px,transparent 1px 3px),linear-gradient(146deg,#1c3029,#101e19 52%,#0e1915)}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+  html:not([data-reduce-motion=true]) :is(.folio,.sovereign):has(.card-hit:hover) .photograph img {transform:scale(1.025)}
+}
+@media(hover:none),(max-width:800px) {
+  .landscape {transform:none}
+  .landscape img {animation:none}
+}
+@media(max-width:355px) {
+  .card-actions .button {font-size:.58rem}
+}
+@media(max-height:600px) and (min-width:520px) {
+  .card-actions .button {font-size:.62rem;min-width:98px}
 }

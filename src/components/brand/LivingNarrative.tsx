@@ -30,7 +30,6 @@ export default function LivingNarrative() {
           </a>
         </div>
       </div>
-      <a className="down" aria-label={t("scroll")} href="#collection"><Arrow rotate={90}/></a>
     </section>
   );
 }

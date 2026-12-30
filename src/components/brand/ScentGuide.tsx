@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useRef, useState } from "react";
 import styles from "./ScentGuide.module.css";
 
@@ -20,6 +20,7 @@ function Arrow() {
 }
 
 export default function ScentGuide() {
+  const locale = useLocale();
   const t = useTranslations("Studio");
   const p = useTranslations("Products");
   const q = useTranslations("Quiz");
@@ -31,9 +32,9 @@ export default function ScentGuide() {
   const step = index + 1;
 
   const result = {
-    spikenard: { name: p("perfumeTitle"), copy: p("perfumeDesc"), image: "/perfume.webp" },
-    polo: { name: p("poloTitle"), copy: p("poloDesc"), image: "/polo.webp" },
-    sovereign: { name: q("matchPack"), copy: q("packDesc"), image: "/sovereign-pack.webp" },
+    spikenard: { name: p("perfumeTitle"), copy: p("perfumeDesc"), image: "/perfume-480.webp" },
+    polo: { name: p("poloTitle"), copy: p("poloDesc"), image: "/polo-480.webp" },
+    sovereign: { name: q("matchPack"), copy: q("packDesc"), image: "/atelier/sovereign-480.webp" },
   };
   const match = recommend(answers);
   const selection = result[match];
@@ -68,7 +69,7 @@ export default function ScentGuide() {
           <div className={styles.result}>
             <Image src={selection.image} width={164} height={164} alt="" />
             <p>{selection.copy}</p>
-            <a className={styles.link} href={`#${match}`}>
+            <a className={styles.link} href={"/"+locale+"/"+match+"/"}>
               {t("seeDetails")} <Arrow />
             </a>
           </div>

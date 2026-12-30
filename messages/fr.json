@@ -61,6 +61,7 @@
     "packDesc": "Le parfum Spikenard et le polo Heavyweight réunis dans un coffret. Les tons chauds de l’ambre rencontrent le vert sauge."
   },
   "Studio": {
+    "view": "Découvrir",
     "skip": "Aller au contenu",
     "navigation": "Navigation principale",
     "scentTexture": "Parfum & texture",

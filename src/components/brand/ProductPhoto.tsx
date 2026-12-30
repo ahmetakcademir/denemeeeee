@@ -8,15 +8,14 @@ export default function ProductPhoto({src, name, wide = false}: {src:string; nam
   const dialog = useRef<HTMLDialogElement>(null);
   const t = useTranslations("Atelier");
   return <>
-    <button type="button" className="photograph" aria-label={t("zoom",{name})} aria-haspopup="dialog"
-      onClick={() => dialog.current?.showModal()}>
+    <div className="photograph">
       <picture>
-        <source srcSet={`/${src}-480.webp 480w, /${src}-768.webp 768w, /${src}.webp 1024w`}
+        <source srcSet={`/${src}-480.webp 480w, /${src}-768.webp 768w, /${src}.webp ${src.startsWith("atelier/") ? 1100 : 1024}w`}
           sizes={wide ? "(max-width: 800px) 95vw, 54vw" : "(max-width: 800px) 95vw, 42vw"} />
         <Image src={`/${src}.webp`} width={1024} height={1024} alt={name} />
       </picture>
-      <span className="expand" aria-hidden="true"><svg width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.3"><path d="M8.25 2a6.25 6.25 0 1 0 .01 0M13 13l5 5M5 8.25h6.5m-3.25-3.25v6.5"/></svg></span>
-    </button>
+      <button type="button" className="expand" aria-label={t("zoom",{name})} aria-haspopup="dialog" onClick={() => dialog.current?.showModal()}><svg width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.3"><path d="M8.25 2a6.25 6.25 0 1 0 .01 0M13 13l5 5M5 8.25h6.5m-3.25-3.25v6.5"/></svg></button>
+    </div>
     <dialog aria-label={name} className="gallery" ref={dialog} onClick={event => {
       if (event.target === dialog.current) dialog.current?.close();
     }}>

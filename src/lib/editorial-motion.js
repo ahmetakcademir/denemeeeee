@@ -59,7 +59,10 @@ function startFrameProbe(root = document.documentElement) {
 // Native scrolling; only visible media moves. No continuous JavaScript render loop.
 function mountEditorialMotion(scene) {
   const motion=matchMedia('(prefers-reduced-motion: reduce)');
-  const removePreference=installMotionPreference(document.querySelector('footer'));
+  if (matchMedia("(hover:none), (max-width:800px)").matches) {
+    scene.dataset.motion = "still";
+    return startFrameProbe();
+  }
   let frame=0, visible=false;
   const update=()=>{frame=0;const active=visible&&!document.hidden&&!isMotionReduced();scene.dataset.motion=active?'running':'still';
     const p=active?Math.max(0,Math.min(1,-scene.getBoundingClientRect().top/Math.max(1,scene.offsetHeight))):0;
@@ -73,7 +76,7 @@ function mountEditorialMotion(scene) {
   const onVisibility=()=>{if(document.hidden){cancelAnimationFrame(frame);frame=0;update();}else schedule();};
   document.addEventListener('visibilitychange',onVisibility);motion.addEventListener('change',schedule);window.addEventListener('motionpreferencechange',schedule);schedule();
   const stopProbe=startFrameProbe();
-  return()=>{cancelAnimationFrame(frame);observer.disconnect();stopProbe();removePreference();window.removeEventListener('motionpreferencechange',schedule);window.removeEventListener('scroll',onScroll);window.removeEventListener('resize',schedule);document.removeEventListener('visibilitychange',onVisibility);motion.removeEventListener('change',schedule);};
+  return()=>{cancelAnimationFrame(frame);observer.disconnect();stopProbe();window.removeEventListener('motionpreferencechange',schedule);window.removeEventListener('scroll',onScroll);window.removeEventListener('resize',schedule);document.removeEventListener('visibilitychange',onVisibility);motion.removeEventListener('change',schedule);};
 }
 
-export { mountEditorialMotion };
+export { mountEditorialMotion, installMotionPreference };

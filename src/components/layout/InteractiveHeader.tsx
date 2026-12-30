@@ -7,7 +7,13 @@ import CustomSoundToggle from "../ui/CustomSoundToggle";
 import styles from "./Header.module.css";
 
 const languages = { tr: "Türkçe", en: "English", de: "Deutsch", fr: "Français" };
-const sections = ["collection", "guide", "contact"] as const;
+const sections = ["collection", "season", "guide", "contact"] as const;
+const catalogue = {
+  tr: { products: "Ürünler", categories: "Kategoriler", collections: "Koleksiyonlar", sets: "Setler" },
+  en: { products: "Products", categories: "Categories", collections: "Collections", sets: "Sets" },
+  de: { products: "Produkte", categories: "Kategorien", collections: "Kollektionen", sets: "Sets" },
+  fr: { products: "Produits", categories: "Catégories", collections: "Collections", sets: "Coffrets" },
+};
 type Panel = "languages" | "navigation";
 
 function Globe() {
@@ -18,39 +24,42 @@ function Globe() {
   </svg>;
 }
 
-export default function InteractiveHeader() {
+export default function InteractiveHeader({ page = "" }: { page?: string }) {
   const locale = useLocale();
   const t = useTranslations("Studio");
   const n = useTranslations("Navbar");
+  const home = "/" + locale + "/";
+  const path = page ? page + "/" : "";
+  const labels = catalogue[locale as keyof typeof catalogue];
   const [open, setOpen] = useState<Panel | null>(null);
   const [hash, setHash] = useState("");
   const [active, setActive] = useState("");
   const [scrolled, setScrolled] = useState(false);
   const language = useRef<HTMLDivElement>(null);
   const mobile = useRef<HTMLDivElement>(null);
-  const labels = { collection: n("collections"), guide: t("findSignature"), contact: t("contact") };
 
   useEffect(() => {
-    const anchors = sections.map(id => document.getElementById(id));
+    const anchors = page ? [] : sections.map(id => document.getElementById(id));
     let frame = 0;
     function sync() {
       frame = 0;
+      setScrolled(window.scrollY > 8);
+      if (page) return;
       const atEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 3;
       let current = "";
       for (const section of anchors) {
         if (section && section.getBoundingClientRect().top <= window.innerHeight * .38) current = section.id;
       }
       const guideVisible = window.location.hash === "#guide" &&
-        (anchors[1]?.getBoundingClientRect().top ?? -1) >= (document.querySelector("header")?.offsetHeight ?? 0) - 1;
+        (anchors[sections.indexOf("guide")]?.getBoundingClientRect().top ?? -1) >= (document.querySelector("header")?.offsetHeight ?? 0) - 1;
       setActive(atEnd ? (guideVisible ? "guide" : "contact") : current);
-      setScrolled(window.scrollY > 8);
     }
     function schedule() {
       if (!frame) frame = requestAnimationFrame(sync);
     }
     function resize() {
       schedule();
-      if (window.innerWidth > 800) setOpen(old => old === "navigation" ? null : old);
+      if (mobile.current?.offsetWidth === 0) setOpen(old => old === "navigation" ? null : old);
     }
     schedule();
     window.addEventListener("scroll", schedule, {passive:true});
@@ -62,7 +71,7 @@ export default function InteractiveHeader() {
       window.removeEventListener("hashchange", schedule);
       window.removeEventListener("resize", resize);
     };
-  }, []);
+  }, [page]);
 
   useEffect(() => {
     if (!open) return;
@@ -85,33 +94,41 @@ export default function InteractiveHeader() {
     };
   }, [open]);
 
+  function languageTarget() {
+    const fragment = window.location.hash;
+    if (page) return fragment;
+    const top = document.querySelector("header")?.offsetHeight ?? 0;
+    const heading = document.getElementById("scent-story")?.getBoundingClientRect();
+    const cards = Array.from(document.querySelectorAll<HTMLElement>("#collection article[id]"));
+    const atReadingLine = (el: HTMLElement) => {
+      const {bottom, top: start} = el.getBoundingClientRect();
+      const point = top + (window.innerHeight - top) * .35;
+      return start <= point && bottom > point;
+    };
+    const current = cards.find(el => "#" + el.id === fragment && atReadingLine(el));
+    const product = current ?? cards.find(atReadingLine);
+    if (product && (current || !heading || heading.bottom <= top)) return "#" + product.id;
+    return active ? "#" + active : "";
+  }
+
   function toggle(panel: Panel) {
-    if (panel === "languages") {
-      const fragment = window.location.hash;
-      const top = document.querySelector("header")?.offsetHeight ?? 0;
-      const heading = document.getElementById("scent-story")?.getBoundingClientRect();
-      const cards = Array.from(document.querySelectorAll<HTMLElement>("#collection article[id]"));
-      const atReadingLine = (el: HTMLElement) => {
-        const {bottom, top: start} = el.getBoundingClientRect();
-        const point = top + (window.innerHeight - top) * .35;
-        return start <= point && bottom > point;
-      };
-      const current = cards.find(el => "#" + el.id === fragment && atReadingLine(el));
-      const product = current ?? cards.find(atReadingLine);
-      const showProduct = product && (current || !heading || heading.bottom <= top);
-      setHash(showProduct ? "#" + product.id : active ? "#" + active : "");
-    }
+    if (panel === "languages" && panel !== open) setHash(languageTarget());
     setOpen(open === panel ? null : panel);
   }
 
-  const links = sections.map(id => (
-    <a key={id} href={"#" + id} aria-current={active === id ? "location" : undefined}
-      onClick={() => setOpen(null)}>{labels[id]}</a>
-  ));
+  const current = page
+    ? page === "sovereign" ? "sets" : page in labels ? page : "products"
+    : active === "collection" ? "collections" : active === "season" ? "products" : active;
+  const links = Object.entries({...labels, guide:t("findSignature"), contact:t("contact")}).map(([id, label]) => {
+    const section = id === "guide" || id === "contact";
+    return <a key={id} href={home + (section ? "#" + id : id + "/")}
+      aria-current={id === current ? (id === page ? "page" : "location") : undefined}
+      onClick={() => setOpen(null)}>{label}</a>;
+  });
 
   return <header className={styles.bar} data-scrolled={scrolled}>
     <div className={styles.inner}>
-      <a className={styles.brand} href="#main" aria-label="NARD" onClick={() => setOpen(null)}>
+      <a className={styles.brand} href={page ? home : "#main"} aria-label="NARD" onClick={() => setOpen(null)}>
         <Monogram /><Wordmark />
       </a>
       <nav className={styles.primary} aria-label={t("navigation")}>{links}</nav>
@@ -129,7 +146,7 @@ export default function InteractiveHeader() {
           </button>
           <nav id="languages" className={styles.sheet} hidden={open !== "languages"} aria-label={n("region")}>
             {Object.entries(languages).map(([code, name]) => (
-              <a key={code} href={"/" + code + "/" + hash} lang={code} hrefLang={code}
+              <a key={code} href={"/" + code + "/" + path + hash} lang={code} hrefLang={code}
                 aria-current={locale === code ? "page" : undefined} onClick={() => setOpen(null)}>
                 <span aria-hidden="true">{code.toUpperCase()}</span>
                 {name}

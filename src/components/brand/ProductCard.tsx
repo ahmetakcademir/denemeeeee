@@ -14,12 +14,11 @@ interface CardProps {
   copy: string;
   label: string;
   entries: string[];
-  enquiry: string;
+  destination: string;
 }
 
-export default function ProductCard({kind,id,category,title,copy,label,entries,enquiry}:CardProps) {
+export default function ProductCard({kind,id,category,title,copy,label,entries,destination}:CardProps) {
   const [open,setOpen] = useState(false);
-  const a = useTranslations("Atelier");
   const state = useTranslations("Studio");
   return <article id={id} className="plate" aria-labelledby={id+"-title"}>
     <ParallaxCard3D productType={kind}>
@@ -40,7 +39,7 @@ export default function ProductCard({kind,id,category,title,copy,label,entries,e
           })}</dl>
         </div>
       </div>
-      <h3 id={id+"-title"}>{title}</h3>
+      <h3 id={id+"-title"}><a className="card-hit" href={destination}>{title}</a></h3>
       <p className="plate-copy" hidden={open}>{copy}</p>
       <div className="card-actions">
         <button type="button" className="detail" aria-controls={id+"-details"} aria-expanded={open}
@@ -50,7 +49,7 @@ export default function ProductCard({kind,id,category,title,copy,label,entries,e
           </svg>
           {open?state("backPhoto"):label}
         </button>
-        <a className="button solid" href={enquiry} aria-label={a("askAbout",{name:title})}>{a("ask")}<Arrow rotate={-40}/></a>
+        <a className="button solid" href={destination} aria-label={title+" · "+state("view")}>{state("view")}<Arrow rotate={-40}/></a>
       </div>
     </ParallaxCard3D>
   </article>;

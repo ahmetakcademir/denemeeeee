@@ -1,16 +1,17 @@
-"use client";
-
 import Image from "next/image";
-import { useLocale, useTranslations } from "next-intl";
+import {getTranslations, setRequestLocale} from "next-intl/server";
+import SiteFooter from "@/components/layout/SiteFooter";
+import {NewSeason} from "@/components/catalog/Showroom";
 import InteractiveHeader from "@/components/layout/InteractiveHeader";
 import ScentGuide from "@/components/brand/ScentGuide";
 import LivingNarrative from "@/components/brand/LivingNarrative";
 import ProductPhoto from "@/components/brand/ProductPhoto";
 import ParallaxCard3D from "@/components/ui/3DParallaxCard";
 import ProductCard from "@/components/brand/ProductCard";
-import { Arrow, Monogram, Wordmark } from "@/components/brand/Marks";
+import { Arrow, Monogram } from "@/components/brand/Marks";
 import catalog from "@/data/products.json";
-import type { DBProductDataset, Region } from "@/store/useStore";
+import type { Locale } from "@/data/catalog";
+import type { DBProductDataset } from "@/store/useStore";
 
 const products = catalog as DBProductDataset;
 const contact = "hello@akcastudio.com";
@@ -29,12 +30,13 @@ function Specifications({ entries, label }: {entries:string[]; label:string}) {
   </div>;
 }
 
-export default function Home() {
-  const locale = useLocale() as Region;
-  const p = useTranslations("Products");
-  const s = useTranslations("Studio");
-  const a = useTranslations("Atelier");
-  const q = useTranslations("Quiz");
+export default async function Home({params}:{params:Promise<{locale:Locale}>}) {
+  const {locale}=await params;
+  setRequestLocale(locale);
+  const p = await getTranslations("Products");
+  const s = await getTranslations("Studio");
+  const a = await getTranslations("Atelier");
+  const q = await getTranslations("Quiz");
   const pair = [
     {kind:"perfume", id:"spikenard", title:p("perfumeTitle"), copy:p("perfumeDesc"),
       category:s("fragrance"), label:s("notes")},
@@ -58,15 +60,15 @@ export default function Home() {
         </header>
         <div className="diptych">
           {pair.map(item => <ProductCard key={item.id} {...item}
-            entries={products[item.kind].specs?.[locale] || []} enquiry={enquiry(item.title)}/>)}
+            entries={products[item.kind].specs?.[locale] || []} destination={"/"+locale+"/"+item.id+"/"}/>)}
         </div>
         <article id="sovereign" className="sovereign" aria-labelledby="set-title">
-          <ProductPhoto src="sovereign-pack" name={q("matchPack")} wide/>
+          <ProductPhoto src="atelier/sovereign" name={q("matchPack")} wide/>
           <div className="set-copy">
             <Monogram/>
-            <h3 id="set-title">{q("matchPack")}</h3>
+            <h3 id="set-title"><a href={"/"+locale+"/sovereign/"} className="card-hit">{q("matchPack")}</a></h3>
             <p>{q("packDesc")}</p>
-            <a className="button outline" href={enquiry(q("matchPack"))}>{s("enquireSet")}<Arrow rotate={-45}/></a>
+            <a className="button outline" href={"/"+locale+"/sovereign/"}>{s("view")}<Arrow rotate={-45}/></a>
           </div>
         </article>
         {!!products.customProducts?.length && <section className="other" aria-labelledby="other-title">
@@ -85,6 +87,7 @@ export default function Home() {
           })}</div>
         </section>}
       </section>
+      <NewSeason locale={locale}/>
       <section id="guide" className="guide-section" aria-labelledby="guide-title">
         <div className="shell guide-layout">
           <div className="guide-intro">
@@ -100,11 +103,6 @@ export default function Home() {
         <a href={enquiry(a("collection"))}>{contact}<Arrow rotate={-45}/></a>
       </section>
     </main>
-    <footer className="site-footer shell">
-      <a className="brand" href="#main" aria-label="NARD"><Monogram/><Wordmark/></a>
-      <small>© {new Date().getFullYear()} NARD</small>
-      <a href="https://akcastudio.com/" target="_blank" rel="noopener noreferrer">AKÇA Studio<Arrow rotate={-45}/></a>
-      <a className="back-top" href="#main">{s("backTop")}<Arrow rotate={-90}/></a>
-    </footer>
+    <SiteFooter locale={locale}/>
   </>;
 }

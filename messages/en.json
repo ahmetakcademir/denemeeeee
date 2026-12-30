@@ -61,6 +61,7 @@
     "packDesc": "Spikenard Perfume and Heavyweight Polo in one box. Warm amber meets the quiet tones of sage green."
   },
   "Studio": {
+    "view": "Explore",
     "skip": "Skip to content",
     "navigation": "Main navigation",
     "scentTexture": "Scent & texture",

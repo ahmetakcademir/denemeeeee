@@ -9,8 +9,7 @@
 }
 
 .bar[data-scrolled=true] {
-  background: rgb(8 20 16 / 94%);
-  backdrop-filter: blur(18px);
+  background: rgb(8 20 16 / 98%);
   box-shadow: 0 8px 30px -19px rgb(3 8 6 / 55%);
 }
 
@@ -53,7 +52,7 @@
 }
 
 .primary {
-  gap: clamp(24px, 3.3vw, 64px);
+  gap: clamp(20px, 2.15vw, 42px);
   height: 100%;
   position: absolute;
   left: 50%;
@@ -257,15 +256,15 @@
   }
 }
 
-@media (max-width: 1080px) {
+@media (max-width: 75rem) {
   .ambience span {display:none}
   .inner {width:93%}
-  .primary {gap:clamp(18px, 2.5vw, 28px)}
+  .primary {gap:clamp(18px, 1.9vw, 24px)}
   .primary a {letter-spacing:.025em}
   .brand > :last-child {width:85px}
 }
 
-@media (max-width: 800px) {
+@media (max-width: 64rem) {
   .primary {display:none}
   .mobile {display:block; margin-left:12px; margin-right:-6px}
   .brand {gap:8px}
@@ -282,7 +281,7 @@
     border-inline: 0;
   }
   .menu a {
-    min-height: 62px;
+    min-height: clamp(48px, 9svh, 62px);
     justify-content: space-between;
     font: 400 1.65rem/1.18 var(--display);
     white-space: normal;
@@ -297,6 +296,17 @@
     flex-shrink: 0;
     margin-right: 6px;
   }
+}
+
+@media (min-width: 33rem) and (max-width: 64rem) and (max-height: 30rem) {
+  .menu:not([hidden]) {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0,1fr));
+    column-gap: 6vw;
+    padding-block: 6px 10px;
+  }
+  .menu a {font-size:1.28rem}
+  .menu a:nth-child(2) {border-top:0}
 }
 
 @media (max-width: 440px) {
